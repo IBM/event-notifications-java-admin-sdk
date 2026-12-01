@@ -68,6 +68,8 @@ public class DestinationConfigOneOf extends GenericModel {
   }
 
   protected String domain;
+  @SerializedName("domain_id")
+  protected String domainId;
   protected DKIMAttributes dkim;
   protected SPFAttributes spf;
   protected String url;
@@ -143,12 +145,23 @@ public class DestinationConfigOneOf extends GenericModel {
   /**
    * Gets the domain.
    *
-   * Email Domain.
+   * Email Domain. In a request, pass either domain or domain_id, but not both.
    *
    * @return the domain
    */
   public String domain() {
     return domain;
+  }
+
+  /**
+   * Gets the domainId.
+   *
+   * Domain ID. In a request, pass either domain_id or domain, but not both.
+   *
+   * @return the domainId
+   */
+  public String domainId() {
+    return domainId;
   }
 
   /**

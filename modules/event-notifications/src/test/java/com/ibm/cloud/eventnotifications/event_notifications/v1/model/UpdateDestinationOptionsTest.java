@@ -56,10 +56,12 @@ public class UpdateDestinationOptionsTest {
 
     DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationConfigOneOfModel = new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder()
       .domain("testString")
+      .domainId("testString")
       .dkim(dkimAttributesModel)
       .spf(spfAttributesModel)
       .build();
     assertEquals(destinationConfigOneOfModel.domain(), "testString");
+    assertEquals(destinationConfigOneOfModel.domainId(), "testString");
     assertEquals(destinationConfigOneOfModel.dkim(), dkimAttributesModel);
     assertEquals(destinationConfigOneOfModel.spf(), spfAttributesModel);
 

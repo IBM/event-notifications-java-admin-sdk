@@ -73,6 +73,8 @@ public class Destination extends GenericModel {
   @SerializedName("collect_failed_events")
   protected Boolean collectFailedEvents;
   protected DestinationConfig config;
+  @SerializedName("created_at")
+  protected Date createdAt;
   @SerializedName("updated_at")
   protected Date updatedAt;
   @SerializedName("subscription_count")
@@ -147,6 +149,17 @@ public class Destination extends GenericModel {
    */
   public DestinationConfig getConfig() {
     return config;
+  }
+
+  /**
+   * Gets the createdAt.
+   *
+   * Created time.
+   *
+   * @return the createdAt
+   */
+  public Date getCreatedAt() {
+    return createdAt;
   }
 
   /**

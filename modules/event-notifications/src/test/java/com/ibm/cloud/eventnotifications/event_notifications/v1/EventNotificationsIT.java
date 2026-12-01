@@ -73,6 +73,10 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   public static String destinationId21 = "";
   public static String destinationId22 = "";
   public static String destinationId23 = "";
+  public static String destinationIdDomainId = "";
+  public static String domainId = "";
+  public static String domainName = "";
+  public static String smtpConfigIdDomainId = "";
   public static String subscriptionId = "";
   public static String subscriptionId1 = "";
   public static String subscriptionId2 = "";
@@ -214,6 +218,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     appConfigCRN = config.get("APP_CONFIG_CRN");
     appConfigTemplateBody = config.get("APP_CONFIG_TEMPLATE_BODY");
     smtpUserToClone = config.get("SMTP_USER_TO_CLONE");
+    domainName = config.get("DOMAIN_NAME") != null ? config.get("DOMAIN_NAME") : "mailz.event-notifications.test.cloud.ibm.com";
 
 
     service.enableRetries(4, 30);
@@ -660,6 +665,136 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     } catch (ServiceResponseException e) {
       fail(String.format("Service returned status code %d: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test
+  public void test1H1CreateDomain() throws Exception {
+    try {
+      // begin-create-domain
+      String name = domainName;
+      String description = "Domain description for testing";
+
+      CreateDomainOptions createDomainOptions = new CreateDomainOptions.Builder()
+              .instanceId(instanceId)
+              .domain(name)
+              .description(description)
+              .build();
+
+      Response<DomainResponse> response = service.createDomain(createDomainOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 201);
+
+      DomainResponse domainResponseResult = response.getResult();
+      assertNotNull(domainResponseResult);
+      assertEquals(domainResponseResult.getDomain(), name);
+      assertEquals(domainResponseResult.getDescription(), description);
+      assertNotNull(domainResponseResult.getId());
+      domainId = domainResponseResult.getId();
+      // end-create-domain
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1H2ListDomains() throws Exception {
+    try {
+      // begin-list-domains
+      boolean moreResults = true;
+      int limit = 1;
+      int offset = 0;
+      while (moreResults) {
+        ListDomainsOptions listDomainsOptionsModel = new ListDomainsOptions.Builder()
+                .instanceId(instanceId)
+                .limit(limit)
+                .offset(offset)
+                .search(search)
+                .build();
+
+        Response<DomainsList> response = service.listDomains(listDomainsOptionsModel).execute();
+        assertNotNull(response);
+        assertEquals(response.getStatusCode(), 200);
+        DomainsList domainsList = response.getResult();
+        assertNotNull(domainsList);
+        if (domainsList.getTotalCount() <= offset) {
+          moreResults = false;
+        }
+        offset += 1;
+      }
+      // end-list-domains
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1H3GetDomain() throws Exception {
+    try {
+      // begin-get-domain
+      GetDomainOptions getDomainOptionsModel = new GetDomainOptions.Builder()
+              .instanceId(instanceId)
+              .id(domainId)
+              .build();
+
+      Response<DomainResponse> response = service.getDomain(getDomainOptionsModel).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+      DomainResponse domainResponseResult = response.getResult();
+      assertNotNull(domainResponseResult);
+      assertEquals(domainResponseResult.getId(), domainId);
+      // end-get-domain
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1H4UpdateDomain() throws Exception {
+    try {
+      // begin-update-domain
+      String updatedDescription = "Updated domain description for testing";
+
+      UpdateDomainOptions updateDomainOptionsModel = new UpdateDomainOptions.Builder()
+              .instanceId(instanceId)
+              .id(domainId)
+              .description(updatedDescription)
+              .build();
+
+      Response<DomainResponse> response = service.updateDomain(updateDomainOptionsModel).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+      DomainResponse domainResponseResult = response.getResult();
+      assertNotNull(domainResponseResult);
+      assertEquals(domainResponseResult.getDescription(), updatedDescription);
+      // end-update-domain
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1H5VerifyDomain() throws Exception {
+    try {
+      // begin-verify-domain
+      VerifyDomainOptions verifyDomainOptionsModel = new VerifyDomainOptions.Builder()
+              .instanceId(instanceId)
+              .id(domainId)
+              .build();
+
+      Response<DomainVerificationResponse> response = service.verifyDomain(verifyDomainOptionsModel).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+      DomainVerificationResponse verificationResponse = response.getResult();
+      assertNotNull(verificationResponse);
+      // end-verify-domain
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
   }
 
@@ -1118,7 +1253,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       destinationId15 = destinationHuaweiResponseResult.getId();
 
       DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationCustomConfigParamsModel = new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder()
-              .domain("test.event-notifications.test.cloud.ibm.com").build();
+              .domain("mailz.event-notifications.test.cloud.ibm.com").build();
 
       DestinationConfig destinationcustomConfigModel = new DestinationConfig.Builder()
               .params(destinationCustomConfigParamsModel)
@@ -1150,6 +1285,39 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       assertEquals(destinationCustomResponseResult.getType(), customTypeVal);
 
       destinationId16 = destinationCustomResponseResult.getId();
+
+      if (domainId != null && !domainId.isEmpty()) {
+        DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationDomainIdConfigParamsModel = new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder()
+                .domainId(domainId).build();
+
+        DestinationConfig destinationDomainIdConfigModel = new DestinationConfig.Builder()
+                .params(destinationDomainIdConfigParamsModel)
+                .build();
+
+        String customDomainIdName = "Custom Email with Domain ID";
+        String customDomainIdTypeVal = "smtp_custom";
+        String customDomainIdDescription = "Custom Email Destination with Domain ID";
+
+        CreateDestinationOptions createCustomEmailWithDomainIdOptions = new CreateDestinationOptions.Builder()
+                .instanceId(instanceId)
+                .name(customDomainIdName)
+                .type(customDomainIdTypeVal)
+                .description(customDomainIdDescription)
+                .config(destinationDomainIdConfigModel)
+                .build();
+
+        Response<DestinationResponse> customDomainIdResponse = service.createDestination(createCustomEmailWithDomainIdOptions).execute();
+        assertNotNull(customDomainIdResponse);
+        assertEquals(customDomainIdResponse.getStatusCode(), 201);
+
+        DestinationResponse destinationDomainIdResponseResult = customDomainIdResponse.getResult();
+        assertNotNull(destinationDomainIdResponseResult);
+        assertEquals(destinationDomainIdResponseResult.getDescription(), customDomainIdDescription);
+        assertEquals(destinationDomainIdResponseResult.getName(), customDomainIdName);
+        assertEquals(destinationDomainIdResponseResult.getType(), customDomainIdTypeVal);
+
+        destinationIdDomainId = destinationDomainIdResponseResult.getId();
+      }
 
       // Create Custom Email Sandbox Destination
       // Note: Sandbox destinations don't require config params initially
@@ -1883,7 +2051,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       assertEquals(destinationHuaweiResult.getName(), huaweiName);
 
       DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationCustomConfigParamsModel = new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder()
-              .domain("test.event-notifications.test.cloud.ibm.com")
+              .domain("mailz.event-notifications.test.cloud.ibm.com")
               .build();
 
       DestinationConfig destinationCustomConfigModel = new DestinationConfig.Builder()
@@ -1939,7 +2107,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       UpdateEmailSandboxDestinationOptions updateEmailSandboxDestinationOptions = new UpdateEmailSandboxDestinationOptions.Builder()
               .instanceId(instanceId)
               .id(destinationId23)
-              .domain("mailx.event-notifications.test.cloud.ibm.com")
+              .domain("mailz.event-notifications.test.cloud.ibm.com")
               .build();
 
       Response<DestinationResponse> sandboxUpdateResponse = service.updateEmailSandboxDestination(updateEmailSandboxDestinationOptions).execute();
@@ -2988,7 +3156,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
               .fromName("IBM")
               .templateIdInvitation(templateInvitationID)
               .templateIdNotification(templateNotificationID)
-              .fromEmail("test@test.event-notifications.test.cloud.ibm.com")
+              .fromEmail("test@mailz.event-notifications.test.cloud.ibm.com")
               .build();
 
       String customName = "subscription_Custom_Email";
@@ -3705,7 +3873,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
               .replyToMail("mobileb@us.ibm.com")
               .replyToName("US News")
               .fromName("IBM")
-              .fromEmail("test@test.event-notifications.test.cloud.ibm.com")
+              .fromEmail("test@mailz.event-notifications.test.cloud.ibm.com")
               .templateIdInvitation(templateInvitationID)
               .templateIdNotification(templateNotificationID)
               .subscribed(customSubscribed)
@@ -4010,7 +4178,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       // begin-create-smtp-configuration
       String name = "SMTP Configuration";
       String description = "description for SMTP Configuration";
-      String domain = "mailx.event-notifications.test.cloud.ibm.com";
+      String domain = "mailz.event-notifications.test.cloud.ibm.com";
 
       CreateSmtpConfigurationOptions createSMTPConfigurationOptions = new CreateSmtpConfigurationOptions.Builder()
               .instanceId(instanceId)
@@ -4036,6 +4204,38 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
   }
+
+  @Test
+  public void test1V2CreateSMTPConfigurationWithDomainId() throws Exception {
+    try {
+      if (domainId != null && !domainId.isEmpty()) {
+        // begin-create-smtp-configuration-with-domain-id
+        String name = "SMTP Configuration With Domain ID";
+        String description = "description for SMTP Configuration with Domain ID";
+
+        CreateSmtpConfigurationOptions createSMTPConfigurationOptions = new CreateSmtpConfigurationOptions.Builder()
+                .instanceId(instanceId)
+                .domainId(domainId)
+                .name(name)
+                .description(description)
+                .build();
+
+        Response<SMTPCreateResponse> response = service.createSmtpConfiguration(createSMTPConfigurationOptions).execute();
+        assertNotNull(response);
+        assertEquals(response.getStatusCode(), 201);
+        SMTPCreateResponse smtpCreateResponse = response.getResult();
+        assertNotNull(smtpCreateResponse);
+        assertEquals(smtpCreateResponse.getName(), name);
+        assertEquals(smtpCreateResponse.getDescription(), description);
+        smtpConfigIdDomainId = smtpCreateResponse.getId();
+        // end-create-smtp-configuration-with-domain-id
+      }
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
   @Test
   public void test1WVerifySMTP() throws Exception {
     try {
@@ -4457,10 +4657,10 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       .destinationType("smtp_custom")
       .gte(instant.minus(Duration.ofDays(1)).toString())
       .lte(d1)
-      .destinationId(destinationId16)
+      .addDestinationId(destinationId16)
       .subscriptionId(subscriptionId16)
       .emailTo("mobileb@us.ibm.com")
-      .sourceId(sourceId)
+      .addSourceId(sourceId)
       .notificationId(notificationID)
       .subject("Metric Test With destination type")
       .build();
@@ -4487,12 +4687,12 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
 
       GetMetricsOptions getMetricsOptionsModel = new GetMetricsOptions.Builder()
               .instanceId(instanceId)
-              .smtpConfigId(smtpConfigID)
+              .addSmtpConfigId(smtpConfigID)
               .gte(instant.minus(Duration.ofDays(1)).toString())
               .lte(d1)
               .subscriptionId(subscriptionId16)
               .emailTo("mobileb@us.ibm.com")
-              .sourceId(sourceId)
+              .addSourceId(sourceId)
               .notificationId(notificationID)
               .subject("Metric Test with smtp config id")
               .build();
@@ -4522,11 +4722,11 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
               .destinationType("smtp_custom")
               .gte(instant.minus(Duration.ofDays(1)).toString())
               .lte(d1)
-              .destinationId(destinationId16)
+              .addDestinationId(destinationId16)
               .subscriptionId(subscriptionId16)
               .emailTo("mobileb@us.ibm.com")
               .notificationId(notificationID)
-              .sourceId(sourceId)
+              .addSourceId(sourceId)
               .subject("Bounce Metrics with destination type")
               .build();
 
@@ -4551,13 +4751,13 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
 
       GetBounceMetricsOptions getBounceMetricsOptionsModel = new GetBounceMetricsOptions.Builder()
               .instanceId(instanceId)
-              .smtpConfigId(smtpConfigID)
+              .addSmtpConfigId(smtpConfigID)
               .gte(instant.minus(Duration.ofDays(1)).toString())
               .lte(d1)
               .subscriptionId(subscriptionId16)
               .emailTo("mobileb@us.ibm.com")
               .notificationId(notificationID)
-              .sourceId(sourceId)
+              .addSourceId(sourceId)
               .subject("Bounce Metrics with smtp config id")
               .build();
 
@@ -4569,6 +4769,69 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       assertNotNull(responseObj);
     }
     catch(ServiceResponseException e){
+      fail(String.format("Service returned status code %d: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test
+  public void test2P1GetMetricsReportsWithDestinationType() {
+    try {
+      Instant instant = Instant.now().minus(Duration.ofMinutes(5));
+      String d1 = instant.toString();
+
+      GetMetricsReportsOptions getMetricsReportsOptionsModel = new GetMetricsReportsOptions.Builder()
+              .instanceId(instanceId)
+              .destinationType("smtp_custom")
+              .gte(instant.minus(Duration.ofDays(1)).toString())
+              .lte(d1)
+              .addDestinationId(destinationId16)
+              .subscriptionId(subscriptionId16)
+              .emailTo("mobileb@us.ibm.com")
+              .addSourceId(sourceId)
+              .notificationId(notificationID)
+              .subject("Deliverability report with destination type")
+              .limit(10L)
+              .offset(0L)
+              .build();
+
+      Response<MetricsReports> response = service.getMetricsReports(getMetricsReportsOptionsModel).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+      MetricsReports responseObj = response.getResult();
+      assertNotNull(responseObj);
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %d: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test
+  public void test2P2GetMetricsReportsWithSmtpConfigID() {
+    try {
+      Instant instant = Instant.now();
+      String d1 = instant.toString();
+
+      GetMetricsReportsOptions getMetricsReportsOptionsModel = new GetMetricsReportsOptions.Builder()
+              .instanceId(instanceId)
+              .addSmtpConfigId(smtpConfigID)
+              .gte(instant.minus(Duration.ofDays(1)).toString())
+              .lte(d1)
+              .subscriptionId(subscriptionId16)
+              .emailTo("mobileb@us.ibm.com")
+              .addSourceId(sourceId)
+              .notificationId(notificationID)
+              .subject("Deliverability report with smtp config id")
+              .limit(10L)
+              .offset(0L)
+              .build();
+
+      Response<MetricsReports> response = service.getMetricsReports(getMetricsReportsOptionsModel).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+      MetricsReports responseObj = response.getResult();
+      assertNotNull(responseObj);
+    } catch (ServiceResponseException e) {
       fail(String.format("Service returned status code %d: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
@@ -4602,7 +4865,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     try{
       GetPreDefinedTemplateOptions getPreDefinedTemplateOptionsModel = new GetPreDefinedTemplateOptions.Builder()
               .instanceId(instanceId)
-              .id("0cacb9a0-d43a-4042-920d-d4a3f7d4cbd5") //used from dev
+              .id("af861530-4463-4295-bfc1-6a77340ff763") //used from dev
               .build();
 
       Response<GetPredefinedTemplate> response = service.getPreDefinedTemplate(getPreDefinedTemplateOptionsModel).execute();
@@ -4737,6 +5000,9 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       destinations.add(destinationId21);
       destinations.add(destinationId22);
       destinations.add(destinationId23);
+      if (destinationIdDomainId != null && !destinationIdDomainId.isEmpty()) {
+        destinations.add(destinationIdDomainId);
+      }
 
       for (String destination :
               destinations) {
@@ -4960,6 +5226,9 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     try {
       List<String> smtpConfigIDs = new ArrayList<>();
       smtpConfigIDs.add(smtpConfigID);
+      if (smtpConfigIdDomainId != null && !smtpConfigIdDomainId.isEmpty()) {
+        smtpConfigIDs.add(smtpConfigIdDomainId);
+      }
 
       for (String smtpConfigID : smtpConfigIDs) {
         DeleteSmtpConfigurationOptions deleteSmtpConfigurationOptionsModel = new DeleteSmtpConfigurationOptions.Builder()
@@ -4978,6 +5247,25 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
 
+
+  @Test
+  public void test3CDeleteDomain() throws Exception {
+    try {
+      if (domainId != null && !domainId.isEmpty()) {
+        DeleteDomainOptions deleteDomainOptions = new DeleteDomainOptions.Builder()
+                .instanceId(instanceId)
+                .id(domainId)
+                .build();
+
+        Response<Void> response = service.deleteDomain(deleteDomainOptions).execute();
+        assertNotNull(response);
+        assertEquals(response.getStatusCode(), 204);
+      }
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %d: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
 
   @AfterClass
   public void tearDown() {

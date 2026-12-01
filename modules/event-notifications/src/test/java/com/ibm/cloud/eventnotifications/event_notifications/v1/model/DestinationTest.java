@@ -40,6 +40,7 @@ public class DestinationTest {
     assertNull(destinationModel.getType());
     assertNull(destinationModel.isCollectFailedEvents());
     assertNull(destinationModel.getConfig());
+    assertNull(destinationModel.getCreatedAt());
     assertNull(destinationModel.getUpdatedAt());
     assertNull(destinationModel.getSubscriptionCount());
     assertNull(destinationModel.getSubscriptionNames());
