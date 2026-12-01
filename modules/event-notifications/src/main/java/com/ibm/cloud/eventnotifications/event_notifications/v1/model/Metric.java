@@ -21,19 +21,21 @@ import com.ibm.cloud.sdk.core.service.model.GenericModel;
 public class Metric extends GenericModel {
 
   /**
-   * key.
+   * Delivery status of an email metric.
    */
   public interface Key {
+    /** submitted. */
+    String SUBMITTED = "submitted";
+    /** success. */
+    String SUCCESS = "success";
+    /** opened. */
+    String OPENED = "opened";
     /** bounced. */
     String BOUNCED = "bounced";
     /** deferred. */
     String DEFERRED = "deferred";
-    /** opened. */
-    String OPENED = "opened";
-    /** success. */
-    String SUCCESS = "success";
-    /** submitted. */
-    String SUBMITTED = "submitted";
+    /** clicked. */
+    String CLICKED = "clicked";
   }
 
   protected String key;
@@ -46,7 +48,7 @@ public class Metric extends GenericModel {
   /**
    * Gets the key.
    *
-   * key.
+   * Delivery status of an email metric.
    *
    * @return the key
    */

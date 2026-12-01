@@ -26,6 +26,8 @@ public class SMTPConfiguration extends GenericModel {
   protected String name;
   protected String description;
   protected String domain;
+  @SerializedName("domain_id")
+  protected String domainId;
   protected SMTPConfig config;
   @SerializedName("updated_at")
   protected Date updatedAt;
@@ -74,6 +76,17 @@ public class SMTPConfiguration extends GenericModel {
    */
   public String getDomain() {
     return domain;
+  }
+
+  /**
+   * Gets the domainId.
+   *
+   * Domain ID from the Domains API. Not returned for SMTP configurations created before domain IDs were introduced.
+   *
+   * @return the domainId
+   */
+  public String getDomainId() {
+    return domainId;
   }
 
   /**

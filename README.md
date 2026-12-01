@@ -1,7 +1,7 @@
 [![Build Status](https://app.travis-ci.com/IBM/event-notifications-java-admin-sdk.svg?branch=main)](https://travis-ci.com/IBM/event-notifications-java-admin-sdk)
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
 
-# Java server SDK for IBM Cloud Event Notifications service Version 0.24.2
+# Java server SDK for IBM Cloud Event Notifications service Version 0.24.3
 
 Java client library to interact with various [IBM Cloud Event Notifications Service](https://cloud.ibm.com/apidocs?category=event-notifications).
 
@@ -27,7 +27,7 @@ The IBM Cloud Event Notifications Service Java SDK allows developers to programm
 
 | Service Name                                                                     | Artifact Coordinates                     |
 | -------------------------------------------------------------------------------- |------------------------------------------|
-| [Event Notifications Service](https://cloud.ibm.com/apidocs/event-notifications) | com.ibm.cloud:event-notifications:0.24.2 |
+| [Event Notifications Service](https://cloud.ibm.com/apidocs/event-notifications) | com.ibm.cloud:event-notifications:0.24.3 |
 
 ## Prerequisites
 
@@ -40,7 +40,7 @@ The IBM Cloud Event Notifications Service Java SDK allows developers to programm
 
 ## Installation
 
-The current version of this SDK is: 0.24.2
+The current version of this SDK is: 0.24.3
 
 Each service's artifact coordinates are listed in the table above.
 
@@ -57,14 +57,14 @@ To use the Event Notifications Java SDK, define a dependency that contains the a
 <dependency>
     <groupId>com.ibm.cloud</groupId>
     <artifactId>event-notifications</artifactId>
-    <version>0.24.2</version>
+    <version>0.24.3</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```gradle
-compile 'com.ibm.cloud:event-notifications:0.24.2'
+compile 'com.ibm.cloud:event-notifications:0.24.3'
 ```
 
 ## Using the SDK
@@ -131,6 +131,7 @@ SDK Methods to consume
   - [Delete Destination](#delete-destination)
   - [Custom Domain_Name_verification](#custom-domain-name-verification)
   - [Test Destination](#test-destination)
+  - [Update Custom Email Sandbox Destination](#update-custom-email-sandbox-destination)
 - [Templates](#templates)
   - [Create Template](#create-template)
   - [List Templates](#list-templates)
@@ -154,8 +155,16 @@ SDK Methods to consume
   - [List Integrations](#list-integrations)
   - [Get Integrations](#get-integration)
   - [Update Integration](#update-integration)
+- [Domains](#domains)
+  - [Create Domain](#create-domain)
+  - [List Domains](#list-domains)
+  - [Get Domain](#get-domain)
+  - [Update Domain](#update-domain)
+  - [Verify Domain](#verify-domain)
+  - [Delete Domain](#delete-domain)
 - [SMTP Configurations](#SMTPConfigurations)
   - [Create SMTP Configuration](#create-smtp-configuration)
+  - [Create SMTP Configuration With Domain ID](#create-smtp-configuration-with-domain-id)
   - [Create SMTP User](#create-smtp-user)
   - [Clone SMTP User](#clone-smtp-user)
   - [Get SMTP Configuration](#get-smtp-configuration)
@@ -173,6 +182,7 @@ SDK Methods to consume
   - [Get Metrics With SMTP Config ID](#get-metrics)
   - [Get Bounce Metrics With Destination Type](#get-bounce-metrics)
   - [Get Bounce Metrics With SMTP Config ID](#get-bounce-metrics)
+  - [Get Metrics Reports](#get-metrics-reports)
 - [Send Notifications](#send-notifications)
 
 ## Source
@@ -409,6 +419,32 @@ DestinationResponse destinationResponse = response.getResult();
 **Parameters:**
 - **type** - Must be set to `"smtp_custom_sandbox"` for Custom Email Sandbox destinations
 - **domain** - Not required during creation; can be set later using the Update Sandbox Destination API
+
+#### Create Custom Email Destination With Domain ID
+
+For a custom email destination, pass either `domain` or `domainId` in the config, but not both. Use `domainId` to reference a domain created with the [Domains](#domains) APIs.
+
+```java
+
+DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationConfigParamsModel = new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder()
+        .domainId(<domainId>)
+        .build();
+
+DestinationConfig destinationConfigModel = new DestinationConfig.Builder()
+        .params(destinationConfigParamsModel)
+        .build();
+
+CreateDestinationOptions createDestinationOptions = new CreateDestinationOptions.Builder()
+        .instanceId(<instanceId>)
+        .name(<destination-name>)
+        .type("smtp_custom")
+        .description(<description>)
+        .config(destinationConfigModel)
+        .build();
+
+Response<DestinationResponse> response = eventNotificationsService.createDestination(createDestinationOptions).execute();
+DestinationResponse destinationResponse = response.getResult();
+```
 
 Among the supported destinations, if you need to create Push Notification destinations, you have the additional option of choosing a destination of production type or pre-production type.
 Set `pre_prod` boolean parameter to _true_ to configure destination as pre-production destination else set the value as _false_.
@@ -1291,9 +1327,92 @@ ReplaceIntegrationOptions cfeIntegrationsOptions = new ReplaceIntegrationOptions
 Response<IntegrationGetResponse> cfeResponse = eventNotificationsService.replaceIntegration(cfeIntegrationsOptions).execute();
 ```
 
+## Domains
+
+Manage the email domains that can be used by custom email destinations and SMTP configurations.
+
+### Create Domain
+
+```java
+CreateDomainOptions createDomainOptions = new CreateDomainOptions.Builder()
+        .instanceId(<instanceId>)
+        .domain(<domain-name>)
+        .description(<description>)
+        .build();
+
+Response<DomainResponse> response = eventNotificationsService.createDomain(createDomainOptions).execute();
+DomainResponse domainResponse = response.getResult();
+String domainId = domainResponse.getId();
+```
+
+### List Domains
+
+```java
+ListDomainsOptions listDomainsOptions = new ListDomainsOptions.Builder()
+        .instanceId(<instanceId>)
+        .limit(<limit>)
+        .offset(<offset>)
+        .build();
+
+Response<DomainsList> response = eventNotificationsService.listDomains(listDomainsOptions).execute();
+DomainsList domainsList = response.getResult();
+```
+
+### Get Domain
+
+```java
+GetDomainOptions getDomainOptions = new GetDomainOptions.Builder()
+        .instanceId(<instanceId>)
+        .id(<domainId>)
+        .build();
+
+Response<DomainResponse> response = eventNotificationsService.getDomain(getDomainOptions).execute();
+DomainResponse domainResponse = response.getResult();
+```
+
+### Update Domain
+
+```java
+UpdateDomainOptions updateDomainOptions = new UpdateDomainOptions.Builder()
+        .instanceId(<instanceId>)
+        .id(<domainId>)
+        .description(<updated-description>)
+        .build();
+
+Response<DomainResponse> response = eventNotificationsService.updateDomain(updateDomainOptions).execute();
+DomainResponse domainResponse = response.getResult();
+```
+
+### Verify Domain
+
+Triggers SPF and DKIM verification for the domain.
+
+```java
+VerifyDomainOptions verifyDomainOptions = new VerifyDomainOptions.Builder()
+        .instanceId(<instanceId>)
+        .id(<domainId>)
+        .build();
+
+Response<DomainVerificationResponse> response = eventNotificationsService.verifyDomain(verifyDomainOptions).execute();
+DomainVerificationResponse domainVerificationResponse = response.getResult();
+```
+
+### Delete Domain
+
+```java
+DeleteDomainOptions deleteDomainOptions = new DeleteDomainOptions.Builder()
+        .instanceId(<instanceId>)
+        .id(<domainId>)
+        .build();
+
+Response<Void> response = eventNotificationsService.deleteDomain(deleteDomainOptions).execute();
+```
+
 ## SMTPConfigurations
 
 ### Create SMTP Configuration
+
+Provide either `domain` or `domain_id` (from the [Domains](#domains) APIs), not both.
 
 ```java
 
@@ -1306,6 +1425,25 @@ CreateSmtpConfigurationOptions createSMTPConfigurationOptions = new CreateSmtpCo
 
 Response<SMTPCreateResponse> response = eventNotificationsService.createSmtpConfiguration(createSMTPConfigurationOptions).execute();
 SMTPCreateResponse smtpCreateResponse = response.getResult();
+
+```
+
+### Create SMTP Configuration With Domain ID
+
+Instead of passing a domain name, you can reference a domain created with the [Domains](#domains) APIs by passing its ID.
+
+```java
+
+CreateSmtpConfigurationOptions createSMTPConfigurationOptions = new CreateSmtpConfigurationOptions.Builder()
+        .instanceId(<instanceId>)
+        .domainId(<domainId>)
+        .name(<smtpName>)
+        .description(<smtpDescription>)
+        .build();
+
+Response<SMTPCreateResponse> response = eventNotificationsService.createSmtpConfiguration(createSMTPConfigurationOptions).execute();
+SMTPCreateResponse smtpCreateResponse = response.getResult();
+String smtpConfigId = smtpCreateResponse.getId();
 
 ```
 
@@ -1483,10 +1621,10 @@ GetMetricsOptions getMetricsOptionsModel = new GetMetricsOptions.Builder()
         .destinationType("smtp_custom")
         .gte(<gte-timestamp>)
         .lte(<lte-timestamp>)
-        .destinationId(<destination-id>)
+        .addDestinationId(<destination-id>)
         .subscriptionId(<subscription-id>)
         .emailTo(<email-to>)
-        .sourceId(<source-id>)
+        .addSourceId(<source-id>)
         .notificationId(<notification-id>)
         .subject(<subject>)
         .build();
@@ -1501,12 +1639,12 @@ Metrics responseObj = response.getResult();
 ```java
 GetMetricsOptions getMetricsOptionsModel = new GetMetricsOptions.Builder()
         .instanceId(<instanceId>)
-        .smtpConfigId(<smtpConfigID>)
+        .addSmtpConfigId(<smtpConfigID>)
         .gte(<gte-timestamp>)
         .lte(<lte-timestamp>)
         .subscriptionId(<subscription-id>)
         .emailTo(<email-to>)
-        .sourceId(<source-id>)
+        .addSourceId(<source-id>)
         .notificationId(<notification-id>)
         .subject(<subject>)
         .build();
@@ -1524,10 +1662,10 @@ GetBounceMetricsOptions getBounceMetricsOptionsModel = new GetBounceMetricsOptio
         .destinationType("smtp_custom")
         .gte(<gte-timestamp>)
         .lte(<lte-timestamp>)
-        .destinationId(<destination-id>)
+        .addDestinationId(<destination-id>)
         .subscriptionId(<subscription-id>)
         .emailTo(<email-to>)
-        .sourceId(<source-id>)
+        .addSourceId(<source-id>)
         .notificationId(<notification-id>)
         .subject(<subject>)
         .build();
@@ -1541,18 +1679,40 @@ BounceMetrics responseObj = response.getResult();
 ```java
 GetBounceMetricsOptions getBounceMetricsOptionsModel = new GetBounceMetricsOptions.Builder()
         .instanceId(<instanceId>)
-        .smtpConfigId(<smtpConfigID>)
+        .addSmtpConfigId(<smtpConfigID>)
         .gte(<gte-timestamp>)
         .lte(<lte-timestamp>)
         .subscriptionId(<subscription-id>)
         .emailTo(<email-to>)
-        .sourceId(<source-id>)
+        .addSourceId(<source-id>)
         .notificationId(<notification-id>)
         .subject(<subject>)
         .build();
 
 Response<BounceMetrics> response = eventNotificationsService.getBounceMetrics(getBounceMetricsOptionsModel).execute();
 BounceMetrics responseObj = response.getResult();
+```
+
+### Get Metrics Reports
+
+```java
+GetMetricsReportsOptions getMetricsReportsOptions = new GetMetricsReportsOptions.Builder()
+        .instanceId(<instanceId>)
+        .destinationType("smtp_custom")
+        .gte(<gte-timestamp>)
+        .lte(<lte-timestamp>)
+        .addDestinationId(<destination-id>)
+        .subscriptionId(<subscription-id>)
+        .emailTo(<email-to>)
+        .addSourceId(<source-id>)
+        .notificationId(<notification-id>)
+        .subject(<subject>)
+        .limit(10L)
+        .offset(0L)
+        .build();
+
+Response<MetricsReports> response = eventNotificationsService.getMetricsReports(getMetricsReportsOptions).execute();
+MetricsReports metricsReports = response.getResult();
 ```
 
 ### Send Notifications
