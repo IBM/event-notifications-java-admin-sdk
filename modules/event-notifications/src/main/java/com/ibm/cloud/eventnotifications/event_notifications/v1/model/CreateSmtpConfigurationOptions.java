@@ -21,8 +21,9 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
 
   protected String instanceId;
   protected String name;
-  protected String domain;
   protected String description;
+  protected String domain;
+  protected String domainId;
 
   /**
    * Builder.
@@ -30,8 +31,9 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
   public static class Builder {
     private String instanceId;
     private String name;
-    private String domain;
     private String description;
+    private String domain;
+    private String domainId;
 
     /**
      * Instantiates a new Builder from an existing CreateSmtpConfigurationOptions instance.
@@ -41,8 +43,9 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
     private Builder(CreateSmtpConfigurationOptions createSmtpConfigurationOptions) {
       this.instanceId = createSmtpConfigurationOptions.instanceId;
       this.name = createSmtpConfigurationOptions.name;
-      this.domain = createSmtpConfigurationOptions.domain;
       this.description = createSmtpConfigurationOptions.description;
+      this.domain = createSmtpConfigurationOptions.domain;
+      this.domainId = createSmtpConfigurationOptions.domainId;
     }
 
     /**
@@ -56,12 +59,10 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
      *
      * @param instanceId the instanceId
      * @param name the name
-     * @param domain the domain
      */
-    public Builder(String instanceId, String name, String domain) {
+    public Builder(String instanceId, String name) {
       this.instanceId = instanceId;
       this.name = name;
-      this.domain = domain;
     }
 
     /**
@@ -96,6 +97,17 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
     }
 
     /**
+     * Set the description.
+     *
+     * @param description the description
+     * @return the CreateSmtpConfigurationOptions builder
+     */
+    public Builder description(String description) {
+      this.description = description;
+      return this;
+    }
+
+    /**
      * Set the domain.
      *
      * @param domain the domain
@@ -107,13 +119,13 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
     }
 
     /**
-     * Set the description.
+     * Set the domainId.
      *
-     * @param description the description
+     * @param domainId the domainId
      * @return the CreateSmtpConfigurationOptions builder
      */
-    public Builder description(String description) {
-      this.description = description;
+    public Builder domainId(String domainId) {
+      this.domainId = domainId;
       return this;
     }
   }
@@ -125,12 +137,11 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
       "instanceId cannot be empty");
     com.ibm.cloud.sdk.core.util.Validator.notNull(builder.name,
       "name cannot be null");
-    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.domain,
-      "domain cannot be null");
     instanceId = builder.instanceId;
     name = builder.name;
-    domain = builder.domain;
     description = builder.description;
+    domain = builder.domain;
+    domainId = builder.domainId;
   }
 
   /**
@@ -165,17 +176,6 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
   }
 
   /**
-   * Gets the domain.
-   *
-   * Domain Name.
-   *
-   * @return the domain
-   */
-  public String domain() {
-    return domain;
-  }
-
-  /**
    * Gets the description.
    *
    * The description of SMTP configuration.
@@ -184,6 +184,28 @@ public class CreateSmtpConfigurationOptions extends GenericModel {
    */
   public String description() {
     return description;
+  }
+
+  /**
+   * Gets the domain.
+   *
+   * Domain name. Either domain or domain_id must be provided; do not pass both.
+   *
+   * @return the domain
+   */
+  public String domain() {
+    return domain;
+  }
+
+  /**
+   * Gets the domainId.
+   *
+   * Domain ID from the Domains API. Either domain or domain_id must be provided; do not pass both.
+   *
+   * @return the domainId
+   */
+  public String domainId() {
+    return domainId;
   }
 }
 

@@ -35,26 +35,36 @@ public class GetMetricsOptionsTest {
       .instanceId("testString")
       .gte("testString")
       .lte("testString")
-      .smtpConfigId("testString")
+      .smtpConfigId(java.util.Arrays.asList("testString"))
       .destinationType("smtp_custom")
-      .destinationId("testString")
+      .destinationId(java.util.Arrays.asList("testString"))
       .subscriptionId("testString")
-      .sourceId("testString")
+      .sourceId(java.util.Arrays.asList("testString"))
       .emailTo("testString")
       .notificationId("testString")
       .subject("testString")
+      .emailFrom("testString")
+      .username(java.util.Arrays.asList("testString"))
+      .domain(java.util.Arrays.asList("testString"))
+      .topicId(java.util.Arrays.asList("testString"))
+      .templateId(java.util.Arrays.asList("testString"))
       .build();
     assertEquals(getMetricsOptionsModel.instanceId(), "testString");
     assertEquals(getMetricsOptionsModel.gte(), "testString");
     assertEquals(getMetricsOptionsModel.lte(), "testString");
-    assertEquals(getMetricsOptionsModel.smtpConfigId(), "testString");
+    assertEquals(getMetricsOptionsModel.smtpConfigId(), java.util.Arrays.asList("testString"));
     assertEquals(getMetricsOptionsModel.destinationType(), "smtp_custom");
-    assertEquals(getMetricsOptionsModel.destinationId(), "testString");
+    assertEquals(getMetricsOptionsModel.destinationId(), java.util.Arrays.asList("testString"));
     assertEquals(getMetricsOptionsModel.subscriptionId(), "testString");
-    assertEquals(getMetricsOptionsModel.sourceId(), "testString");
+    assertEquals(getMetricsOptionsModel.sourceId(), java.util.Arrays.asList("testString"));
     assertEquals(getMetricsOptionsModel.emailTo(), "testString");
     assertEquals(getMetricsOptionsModel.notificationId(), "testString");
     assertEquals(getMetricsOptionsModel.subject(), "testString");
+    assertEquals(getMetricsOptionsModel.emailFrom(), "testString");
+    assertEquals(getMetricsOptionsModel.username(), java.util.Arrays.asList("testString"));
+    assertEquals(getMetricsOptionsModel.domain(), java.util.Arrays.asList("testString"));
+    assertEquals(getMetricsOptionsModel.topicId(), java.util.Arrays.asList("testString"));
+    assertEquals(getMetricsOptionsModel.templateId(), java.util.Arrays.asList("testString"));
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

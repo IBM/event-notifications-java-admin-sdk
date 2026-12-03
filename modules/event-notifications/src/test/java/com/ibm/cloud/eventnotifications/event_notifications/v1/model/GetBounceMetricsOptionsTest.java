@@ -35,11 +35,11 @@ public class GetBounceMetricsOptionsTest {
       .instanceId("testString")
       .gte("testString")
       .lte("testString")
-      .smtpConfigId("testString")
+      .smtpConfigId(java.util.Arrays.asList("testString"))
       .destinationType("smtp_custom")
-      .destinationId("testString")
+      .destinationId(java.util.Arrays.asList("testString"))
       .subscriptionId("testString")
-      .sourceId("testString")
+      .sourceId(java.util.Arrays.asList("testString"))
       .emailTo("testString")
       .notificationId("testString")
       .subject("testString")
@@ -49,11 +49,11 @@ public class GetBounceMetricsOptionsTest {
     assertEquals(getBounceMetricsOptionsModel.instanceId(), "testString");
     assertEquals(getBounceMetricsOptionsModel.gte(), "testString");
     assertEquals(getBounceMetricsOptionsModel.lte(), "testString");
-    assertEquals(getBounceMetricsOptionsModel.smtpConfigId(), "testString");
+    assertEquals(getBounceMetricsOptionsModel.smtpConfigId(), java.util.Arrays.asList("testString"));
     assertEquals(getBounceMetricsOptionsModel.destinationType(), "smtp_custom");
-    assertEquals(getBounceMetricsOptionsModel.destinationId(), "testString");
+    assertEquals(getBounceMetricsOptionsModel.destinationId(), java.util.Arrays.asList("testString"));
     assertEquals(getBounceMetricsOptionsModel.subscriptionId(), "testString");
-    assertEquals(getBounceMetricsOptionsModel.sourceId(), "testString");
+    assertEquals(getBounceMetricsOptionsModel.sourceId(), java.util.Arrays.asList("testString"));
     assertEquals(getBounceMetricsOptionsModel.emailTo(), "testString");
     assertEquals(getBounceMetricsOptionsModel.notificationId(), "testString");
     assertEquals(getBounceMetricsOptionsModel.subject(), "testString");

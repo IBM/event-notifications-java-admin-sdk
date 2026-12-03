@@ -13,9 +13,11 @@
 
 package com.ibm.cloud.eventnotifications.event_notifications.v1.model;
 
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DKIMAttributes;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DestinationConfig;
-import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DestinationConfigOneOfWebhookDestinationConfig;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DestinationConfigOneOfCustomDomainEmailDestinationConfig;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DestinationResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.SPFAttributes;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.utils.TestUtilities;
 import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
 import java.io.InputStream;
@@ -41,5 +43,8 @@ public class DestinationResponseTest {
     assertNull(destinationResponseModel.isCollectFailedEvents());
     assertNull(destinationResponseModel.getConfig());
     assertNull(destinationResponseModel.getCreatedAt());
+    assertNull(destinationResponseModel.getUpdatedAt());
+    assertNull(destinationResponseModel.getSubscriptionCount());
+    assertNull(destinationResponseModel.getSubscriptionNames());
   }
 }

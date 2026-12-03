@@ -53,10 +53,12 @@ public class DestinationConfigOneOfCustomDomainEmailDestinationConfigTest {
 
     DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationConfigOneOfCustomDomainEmailDestinationConfigModel = new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder()
       .domain("testString")
+      .domainId("testString")
       .dkim(dkimAttributesModel)
       .spf(spfAttributesModel)
       .build();
     assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModel.domain(), "testString");
+    assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModel.domainId(), "testString");
     assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModel.dkim(), dkimAttributesModel);
     assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModel.spf(), spfAttributesModel);
 
@@ -65,13 +67,8 @@ public class DestinationConfigOneOfCustomDomainEmailDestinationConfigTest {
     DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationConfigOneOfCustomDomainEmailDestinationConfigModelNew = TestUtilities.deserialize(json, DestinationConfigOneOfCustomDomainEmailDestinationConfig.class);
     assertTrue(destinationConfigOneOfCustomDomainEmailDestinationConfigModelNew instanceof DestinationConfigOneOfCustomDomainEmailDestinationConfig);
     assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModelNew.domain(), "testString");
+    assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModelNew.domainId(), "testString");
     assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModelNew.dkim().toString(), dkimAttributesModel.toString());
     assertEquals(destinationConfigOneOfCustomDomainEmailDestinationConfigModelNew.spf().toString(), spfAttributesModel.toString());
   }
-
-  @Test(expectedExceptions = IllegalArgumentException.class)
-  public void testDestinationConfigOneOfCustomDomainEmailDestinationConfigError() throws Throwable {
-    new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder().build();
-  }
-
 }
