@@ -13,6 +13,7 @@
 package com.ibm.cloud.eventnotifications.event_notifications.v1.model;
 
 import java.util.Date;
+import java.util.List;
 
 import com.google.gson.annotations.SerializedName;
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
@@ -73,6 +74,12 @@ public class DestinationResponse extends GenericModel {
   protected DestinationConfig config;
   @SerializedName("created_at")
   protected Date createdAt;
+  @SerializedName("updated_at")
+  protected Date updatedAt;
+  @SerializedName("subscription_count")
+  protected Long subscriptionCount;
+  @SerializedName("subscription_names")
+  protected List<String> subscriptionNames;
 
   protected DestinationResponse() { }
 
@@ -145,12 +152,45 @@ public class DestinationResponse extends GenericModel {
   /**
    * Gets the createdAt.
    *
-   * Last updated time.
+   * Created time.
    *
    * @return the createdAt
    */
   public Date getCreatedAt() {
     return createdAt;
+  }
+
+  /**
+   * Gets the updatedAt.
+   *
+   * Last updated time.
+   *
+   * @return the updatedAt
+   */
+  public Date getUpdatedAt() {
+    return updatedAt;
+  }
+
+  /**
+   * Gets the subscriptionCount.
+   *
+   * Number of subscriptions.
+   *
+   * @return the subscriptionCount
+   */
+  public Long getSubscriptionCount() {
+    return subscriptionCount;
+  }
+
+  /**
+   * Gets the subscriptionNames.
+   *
+   * List of subscriptions.
+   *
+   * @return the subscriptionNames
+   */
+  public List<String> getSubscriptionNames() {
+    return subscriptionNames;
   }
 }
 

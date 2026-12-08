@@ -26,6 +26,8 @@ public class SMTPCreateResponse extends GenericModel {
   protected String name;
   protected String description;
   protected String domain;
+  @SerializedName("domain_id")
+  protected String domainId;
   protected SMTPConfig config;
   @SerializedName("created_at")
   protected Date createdAt;
@@ -74,6 +76,17 @@ public class SMTPCreateResponse extends GenericModel {
    */
   public String getDomain() {
     return domain;
+  }
+
+  /**
+   * Gets the domainId.
+   *
+   * Domain ID from the Domains API.
+   *
+   * @return the domainId
+   */
+  public String getDomainId() {
+    return domainId;
   }
 
   /**

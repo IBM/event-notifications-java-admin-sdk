@@ -12,6 +12,9 @@
  */
 package com.ibm.cloud.eventnotifications.event_notifications.v1.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
 
 /**
@@ -20,22 +23,24 @@ import com.ibm.cloud.sdk.core.service.model.GenericModel;
 public class GetBounceMetricsOptions extends GenericModel {
 
   /**
-   * Destination type for which metrics are requested. Supported value: smtp_custom. Required when querying metrics for
-   * custom email destinations.
+   * Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+   * querying metrics for custom email destinations.
    */
   public interface DestinationType {
     /** smtp_custom. */
     String SMTP_CUSTOM = "smtp_custom";
+    /** smtp_interface. */
+    String SMTP_INTERFACE = "smtp_interface";
   }
 
   protected String instanceId;
   protected String gte;
   protected String lte;
-  protected String smtpConfigId;
+  protected List<String> smtpConfigId;
   protected String destinationType;
-  protected String destinationId;
+  protected List<String> destinationId;
   protected String subscriptionId;
-  protected String sourceId;
+  protected List<String> sourceId;
   protected String emailTo;
   protected String notificationId;
   protected String subject;
@@ -49,11 +54,11 @@ public class GetBounceMetricsOptions extends GenericModel {
     private String instanceId;
     private String gte;
     private String lte;
-    private String smtpConfigId;
+    private List<String> smtpConfigId;
     private String destinationType;
-    private String destinationId;
+    private List<String> destinationId;
     private String subscriptionId;
-    private String sourceId;
+    private List<String> sourceId;
     private String emailTo;
     private String notificationId;
     private String subject;
@@ -110,6 +115,54 @@ public class GetBounceMetricsOptions extends GenericModel {
     }
 
     /**
+     * Adds an smtpConfigId to smtpConfigId.
+     *
+     * @param smtpConfigId the new smtpConfigId
+     * @return the GetBounceMetricsOptions builder
+     */
+    public Builder addSmtpConfigId(String smtpConfigId) {
+      com.ibm.cloud.sdk.core.util.Validator.notNull(smtpConfigId,
+        "smtpConfigId cannot be null");
+      if (this.smtpConfigId == null) {
+        this.smtpConfigId = new ArrayList<String>();
+      }
+      this.smtpConfigId.add(smtpConfigId);
+      return this;
+    }
+
+    /**
+     * Adds an destinationId to destinationId.
+     *
+     * @param destinationId the new destinationId
+     * @return the GetBounceMetricsOptions builder
+     */
+    public Builder addDestinationId(String destinationId) {
+      com.ibm.cloud.sdk.core.util.Validator.notNull(destinationId,
+        "destinationId cannot be null");
+      if (this.destinationId == null) {
+        this.destinationId = new ArrayList<String>();
+      }
+      this.destinationId.add(destinationId);
+      return this;
+    }
+
+    /**
+     * Adds an sourceId to sourceId.
+     *
+     * @param sourceId the new sourceId
+     * @return the GetBounceMetricsOptions builder
+     */
+    public Builder addSourceId(String sourceId) {
+      com.ibm.cloud.sdk.core.util.Validator.notNull(sourceId,
+        "sourceId cannot be null");
+      if (this.sourceId == null) {
+        this.sourceId = new ArrayList<String>();
+      }
+      this.sourceId.add(sourceId);
+      return this;
+    }
+
+    /**
      * Set the instanceId.
      *
      * @param instanceId the instanceId
@@ -144,11 +197,12 @@ public class GetBounceMetricsOptions extends GenericModel {
 
     /**
      * Set the smtpConfigId.
+     * Existing smtpConfigId will be replaced.
      *
      * @param smtpConfigId the smtpConfigId
      * @return the GetBounceMetricsOptions builder
      */
-    public Builder smtpConfigId(String smtpConfigId) {
+    public Builder smtpConfigId(List<String> smtpConfigId) {
       this.smtpConfigId = smtpConfigId;
       return this;
     }
@@ -166,11 +220,12 @@ public class GetBounceMetricsOptions extends GenericModel {
 
     /**
      * Set the destinationId.
+     * Existing destinationId will be replaced.
      *
      * @param destinationId the destinationId
      * @return the GetBounceMetricsOptions builder
      */
-    public Builder destinationId(String destinationId) {
+    public Builder destinationId(List<String> destinationId) {
       this.destinationId = destinationId;
       return this;
     }
@@ -188,11 +243,12 @@ public class GetBounceMetricsOptions extends GenericModel {
 
     /**
      * Set the sourceId.
+     * Existing sourceId will be replaced.
      *
      * @param sourceId the sourceId
      * @return the GetBounceMetricsOptions builder
      */
-    public Builder sourceId(String sourceId) {
+    public Builder sourceId(List<String> sourceId) {
       this.sourceId = sourceId;
       return this;
     }
@@ -322,19 +378,19 @@ public class GetBounceMetricsOptions extends GenericModel {
   /**
    * Gets the smtpConfigId.
    *
-   * SMTP configuration ID. Required when querying metrics for SMTP interface destinations.
+   * SMTP configuration ID. Multiple values allowed. Not allowed together with destination_type=smtp_custom.
    *
    * @return the smtpConfigId
    */
-  public String smtpConfigId() {
+  public List<String> smtpConfigId() {
     return smtpConfigId;
   }
 
   /**
    * Gets the destinationType.
    *
-   * Destination type for which metrics are requested. Supported value: smtp_custom. Required when querying metrics for
-   * custom email destinations.
+   * Destination type for which metrics are requested. Supported values: smtp_custom, smtp_interface. Required when
+   * querying metrics for custom email destinations.
    *
    * @return the destinationType
    */
@@ -345,11 +401,11 @@ public class GetBounceMetricsOptions extends GenericModel {
   /**
    * Gets the destinationId.
    *
-   * Unique identifier for Destination.
+   * Unique identifiers for Destinations (UUID v4 each). Multiple values allowed.
    *
    * @return the destinationId
    */
-  public String destinationId() {
+  public List<String> destinationId() {
     return destinationId;
   }
 
@@ -367,11 +423,11 @@ public class GetBounceMetricsOptions extends GenericModel {
   /**
    * Gets the sourceId.
    *
-   * Unique identifier for Source.
+   * Unique identifiers for Sources. Multiple values allowed.
    *
    * @return the sourceId
    */
-  public String sourceId() {
+  public List<String> sourceId() {
     return sourceId;
   }
 

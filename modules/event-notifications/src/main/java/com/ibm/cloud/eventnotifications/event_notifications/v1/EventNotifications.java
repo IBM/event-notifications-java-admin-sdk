@@ -21,6 +21,7 @@ import com.google.gson.JsonObject;
 import com.ibm.cloud.event_notifications.common.SdkCommon;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.BounceMetrics;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateDestinationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateIntegrationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSmtpUserOptions;
@@ -30,6 +31,7 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateTagsS
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateTemplateOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateTopicOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteDestinationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSmtpUserOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSourceOptions;
@@ -41,12 +43,17 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.Destination
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DestinationList;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DestinationResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DestinationTagsSubscriptionResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DomainResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DomainVerificationResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DomainsList;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.EnabledCountriesResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetBounceMetricsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetDestinationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetEnabledCountriesOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetIntegrationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetMetricsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetMetricsReportsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetNotificationStatusResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetNotificationsStatusOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetPreDefinedTemplateOptions;
@@ -62,6 +69,7 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.Integration
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationGetResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationList;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListDestinationsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListDomainsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListIntegrationsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListPreDefinedTemplatesOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListSmtpConfigurationsOptions;
@@ -72,6 +80,7 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListTagsSub
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListTemplatesOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListTopicsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.Metrics;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.MetricsReports;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.NotificationResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PredefinedTemplatesList;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ReplaceIntegrationOptions;
@@ -101,6 +110,7 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.Topic;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.TopicList;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.TopicResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateDestinationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateEmailSandboxDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSmtpUserOptions;
@@ -109,6 +119,7 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSubsc
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateVerifyDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateVerifySmtpOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.VerificationResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.VerifyDomainOptions;
 import com.ibm.cloud.sdk.core.http.RequestBuilder;
 import com.ibm.cloud.sdk.core.http.ResponseConverter;
 import com.ibm.cloud.sdk.core.http.ServiceCall;
@@ -197,19 +208,19 @@ public class EventNotifications extends BaseService {
     builder.query("gte", String.valueOf(getMetricsOptions.gte()));
     builder.query("lte", String.valueOf(getMetricsOptions.lte()));
     if (getMetricsOptions.smtpConfigId() != null) {
-      builder.query("smtp_config_id", String.valueOf(getMetricsOptions.smtpConfigId()));
+      builder.query("smtp_config_id", RequestUtils.join(getMetricsOptions.smtpConfigId(), ","));
     }
     if (getMetricsOptions.destinationType() != null) {
       builder.query("destination_type", String.valueOf(getMetricsOptions.destinationType()));
     }
     if (getMetricsOptions.destinationId() != null) {
-      builder.query("destination_id", String.valueOf(getMetricsOptions.destinationId()));
+      builder.query("destination_id", RequestUtils.join(getMetricsOptions.destinationId(), ","));
     }
     if (getMetricsOptions.subscriptionId() != null) {
       builder.query("subscription_id", String.valueOf(getMetricsOptions.subscriptionId()));
     }
     if (getMetricsOptions.sourceId() != null) {
-      builder.query("source_id", String.valueOf(getMetricsOptions.sourceId()));
+      builder.query("source_id", RequestUtils.join(getMetricsOptions.sourceId(), ","));
     }
     if (getMetricsOptions.emailTo() != null) {
       builder.query("email_to", String.valueOf(getMetricsOptions.emailTo()));
@@ -219,6 +230,21 @@ public class EventNotifications extends BaseService {
     }
     if (getMetricsOptions.subject() != null) {
       builder.query("subject", String.valueOf(getMetricsOptions.subject()));
+    }
+    if (getMetricsOptions.emailFrom() != null) {
+      builder.query("email_from", String.valueOf(getMetricsOptions.emailFrom()));
+    }
+    if (getMetricsOptions.username() != null) {
+      builder.query("username", RequestUtils.join(getMetricsOptions.username(), ","));
+    }
+    if (getMetricsOptions.domain() != null) {
+      builder.query("domain", RequestUtils.join(getMetricsOptions.domain(), ","));
+    }
+    if (getMetricsOptions.topicId() != null) {
+      builder.query("topic_id", RequestUtils.join(getMetricsOptions.topicId(), ","));
+    }
+    if (getMetricsOptions.templateId() != null) {
+      builder.query("template_id", RequestUtils.join(getMetricsOptions.templateId(), ","));
     }
     ResponseConverter<Metrics> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<Metrics>() { }.getType());
@@ -247,19 +273,19 @@ public class EventNotifications extends BaseService {
     builder.query("gte", String.valueOf(getBounceMetricsOptions.gte()));
     builder.query("lte", String.valueOf(getBounceMetricsOptions.lte()));
     if (getBounceMetricsOptions.smtpConfigId() != null) {
-      builder.query("smtp_config_id", String.valueOf(getBounceMetricsOptions.smtpConfigId()));
+      builder.query("smtp_config_id", RequestUtils.join(getBounceMetricsOptions.smtpConfigId(), ","));
     }
     if (getBounceMetricsOptions.destinationType() != null) {
       builder.query("destination_type", String.valueOf(getBounceMetricsOptions.destinationType()));
     }
     if (getBounceMetricsOptions.destinationId() != null) {
-      builder.query("destination_id", String.valueOf(getBounceMetricsOptions.destinationId()));
+      builder.query("destination_id", RequestUtils.join(getBounceMetricsOptions.destinationId(), ","));
     }
     if (getBounceMetricsOptions.subscriptionId() != null) {
       builder.query("subscription_id", String.valueOf(getBounceMetricsOptions.subscriptionId()));
     }
     if (getBounceMetricsOptions.sourceId() != null) {
-      builder.query("source_id", String.valueOf(getBounceMetricsOptions.sourceId()));
+      builder.query("source_id", RequestUtils.join(getBounceMetricsOptions.sourceId(), ","));
     }
     if (getBounceMetricsOptions.emailTo() != null) {
       builder.query("email_to", String.valueOf(getBounceMetricsOptions.emailTo()));
@@ -278,6 +304,80 @@ public class EventNotifications extends BaseService {
     }
     ResponseConverter<BounceMetrics> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<BounceMetrics>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get deliverability report.
+   *
+   * Deliverability report with one record per notification and recipient, sorted by timestamp descending.
+   *
+   * @param getMetricsReportsOptions the {@link GetMetricsReportsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link MetricsReports}
+   */
+  public ServiceCall<MetricsReports> getMetricsReports(GetMetricsReportsOptions getMetricsReportsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getMetricsReportsOptions,
+      "getMetricsReportsOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", getMetricsReportsOptions.instanceId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/metrics/reports", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "getMetricsReports");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("gte", String.valueOf(getMetricsReportsOptions.gte()));
+    builder.query("lte", String.valueOf(getMetricsReportsOptions.lte()));
+    if (getMetricsReportsOptions.destinationType() != null) {
+      builder.query("destination_type", String.valueOf(getMetricsReportsOptions.destinationType()));
+    }
+    if (getMetricsReportsOptions.destinationId() != null) {
+      builder.query("destination_id", RequestUtils.join(getMetricsReportsOptions.destinationId(), ","));
+    }
+    if (getMetricsReportsOptions.subscriptionId() != null) {
+      builder.query("subscription_id", String.valueOf(getMetricsReportsOptions.subscriptionId()));
+    }
+    if (getMetricsReportsOptions.notificationId() != null) {
+      builder.query("notification_id", String.valueOf(getMetricsReportsOptions.notificationId()));
+    }
+    if (getMetricsReportsOptions.sourceId() != null) {
+      builder.query("source_id", RequestUtils.join(getMetricsReportsOptions.sourceId(), ","));
+    }
+    if (getMetricsReportsOptions.topicId() != null) {
+      builder.query("topic_id", RequestUtils.join(getMetricsReportsOptions.topicId(), ","));
+    }
+    if (getMetricsReportsOptions.templateId() != null) {
+      builder.query("template_id", RequestUtils.join(getMetricsReportsOptions.templateId(), ","));
+    }
+    if (getMetricsReportsOptions.smtpConfigId() != null) {
+      builder.query("smtp_config_id", RequestUtils.join(getMetricsReportsOptions.smtpConfigId(), ","));
+    }
+    if (getMetricsReportsOptions.domain() != null) {
+      builder.query("domain", RequestUtils.join(getMetricsReportsOptions.domain(), ","));
+    }
+    if (getMetricsReportsOptions.username() != null) {
+      builder.query("username", RequestUtils.join(getMetricsReportsOptions.username(), ","));
+    }
+    if (getMetricsReportsOptions.emailTo() != null) {
+      builder.query("email_to", String.valueOf(getMetricsReportsOptions.emailTo()));
+    }
+    if (getMetricsReportsOptions.emailFrom() != null) {
+      builder.query("email_from", String.valueOf(getMetricsReportsOptions.emailFrom()));
+    }
+    if (getMetricsReportsOptions.subject() != null) {
+      builder.query("subject", String.valueOf(getMetricsReportsOptions.subject()));
+    }
+    if (getMetricsReportsOptions.status() != null) {
+      builder.query("status", String.valueOf(getMetricsReportsOptions.status()));
+    }
+    if (getMetricsReportsOptions.limit() != null) {
+      builder.query("limit", String.valueOf(getMetricsReportsOptions.limit()));
+    }
+    if (getMetricsReportsOptions.offset() != null) {
+      builder.query("offset", String.valueOf(getMetricsReportsOptions.offset()));
+    }
+    ResponseConverter<MetricsReports> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<MetricsReports>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
@@ -1542,9 +1642,14 @@ public class EventNotifications extends BaseService {
     builder.header("Accept", "application/json");
     final JsonObject contentJson = new JsonObject();
     contentJson.addProperty("name", createSmtpConfigurationOptions.name());
-    contentJson.addProperty("domain", createSmtpConfigurationOptions.domain());
     if (createSmtpConfigurationOptions.description() != null) {
       contentJson.addProperty("description", createSmtpConfigurationOptions.description());
+    }
+    if (createSmtpConfigurationOptions.domain() != null) {
+      contentJson.addProperty("domain", createSmtpConfigurationOptions.domain());
+    }
+    if (createSmtpConfigurationOptions.domainId() != null) {
+      contentJson.addProperty("domain_id", createSmtpConfigurationOptions.domainId());
     }
     builder.bodyJson(contentJson);
     ResponseConverter<SMTPCreateResponse> responseConverter =
@@ -1887,6 +1992,170 @@ public class EventNotifications extends BaseService {
     builder.header("Accept", "application/json");
     ResponseConverter<GetNotificationStatusResponse> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<GetNotificationStatusResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Create a new Domain.
+   *
+   * Create a new domain.
+   *
+   * @param createDomainOptions the {@link CreateDomainOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link DomainResponse}
+   */
+  public ServiceCall<DomainResponse> createDomain(CreateDomainOptions createDomainOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(createDomainOptions,
+      "createDomainOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", createDomainOptions.instanceId());
+    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/domains", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "createDomain");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    final JsonObject contentJson = new JsonObject();
+    contentJson.addProperty("domain", createDomainOptions.domain());
+    if (createDomainOptions.description() != null) {
+      contentJson.addProperty("description", createDomainOptions.description());
+    }
+    builder.bodyJson(contentJson);
+    ResponseConverter<DomainResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DomainResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * List all Domains.
+   *
+   * List all Domains. The sandbox domain is not included in the list.
+   *
+   * @param listDomainsOptions the {@link ListDomainsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link DomainsList}
+   */
+  public ServiceCall<DomainsList> listDomains(ListDomainsOptions listDomainsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(listDomainsOptions,
+      "listDomainsOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", listDomainsOptions.instanceId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/domains", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "listDomains");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    if (listDomainsOptions.limit() != null) {
+      builder.query("limit", String.valueOf(listDomainsOptions.limit()));
+    }
+    if (listDomainsOptions.offset() != null) {
+      builder.query("offset", String.valueOf(listDomainsOptions.offset()));
+    }
+    if (listDomainsOptions.search() != null) {
+      builder.query("search", String.valueOf(listDomainsOptions.search()));
+    }
+    ResponseConverter<DomainsList> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DomainsList>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get a Domain.
+   *
+   * Get a Domain.
+   *
+   * @param getDomainOptions the {@link GetDomainOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link DomainResponse}
+   */
+  public ServiceCall<DomainResponse> getDomain(GetDomainOptions getDomainOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getDomainOptions,
+      "getDomainOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", getDomainOptions.instanceId());
+    pathParamsMap.put("id", getDomainOptions.id());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/domains/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "getDomain");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    ResponseConverter<DomainResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DomainResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Delete a Domain.
+   *
+   * Delete a Domain.
+   *
+   * @param deleteDomainOptions the {@link DeleteDomainOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a void result
+   */
+  public ServiceCall<Void> deleteDomain(DeleteDomainOptions deleteDomainOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(deleteDomainOptions,
+      "deleteDomainOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", deleteDomainOptions.instanceId());
+    pathParamsMap.put("id", deleteDomainOptions.id());
+    RequestBuilder builder = RequestBuilder.delete(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/domains/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "deleteDomain");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    ResponseConverter<Void> responseConverter = ResponseConverterUtils.getVoid();
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Update details of a Domain.
+   *
+   * Update details of a Domain.
+   *
+   * @param updateDomainOptions the {@link UpdateDomainOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link DomainResponse}
+   */
+  public ServiceCall<DomainResponse> updateDomain(UpdateDomainOptions updateDomainOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updateDomainOptions,
+      "updateDomainOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", updateDomainOptions.instanceId());
+    pathParamsMap.put("id", updateDomainOptions.id());
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/domains/{id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "updateDomain");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    final JsonObject contentJson = new JsonObject();
+    contentJson.addProperty("description", updateDomainOptions.description());
+    builder.bodyJson(contentJson);
+    ResponseConverter<DomainResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DomainResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Verify a Domain.
+   *
+   * Verify SPF, DKIM and EN authorization for a domain.
+   *
+   * @param verifyDomainOptions the {@link VerifyDomainOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link DomainVerificationResponse}
+   */
+  public ServiceCall<DomainVerificationResponse> verifyDomain(VerifyDomainOptions verifyDomainOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(verifyDomainOptions,
+      "verifyDomainOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", verifyDomainOptions.instanceId());
+    pathParamsMap.put("id", verifyDomainOptions.id());
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/domains/{id}/verify", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "verifyDomain");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    ResponseConverter<DomainVerificationResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DomainVerificationResponse>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 

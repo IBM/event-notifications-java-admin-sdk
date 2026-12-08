@@ -74,6 +74,8 @@ public class EventNotificationsExamples {
   public static String destinationId20 = "";
   public static String destinationId22 = "";
   public static String destinationId23 = "";
+  public static String domainId = "";
+  public static String domainName = "domain.event-notifications.test.cloud.ibm.com";
   public static String safariCertificatePath = "";
   public static String subscriptionId = "";
   public static String subscriptionId1 = "";
@@ -2686,10 +2688,10 @@ public class EventNotificationsExamples {
                 .instanceId(instanceId)
                 .gte("2026-06-01T17:18:43Z")
                 .lte("2026-06-02T11:55:22Z")
-                .smtpConfigId(smtpConfigID)
+                .addSmtpConfigId(smtpConfigID)
                 .subscriptionId(subscriptionId6)
                 .emailTo("mobileb@us.ibm.com")
-                .sourceId(sourceId)
+                .addSourceId(sourceId)
                 .notificationId(notificationID)
                 .subject("Metric Test")
                 .build();
@@ -2712,10 +2714,10 @@ public class EventNotificationsExamples {
                 .destinationType("smtp_custom")
                 .gte("2026-06-01T17:18:43Z")
                 .lte("2026-06-02T11:55:22Z")
-                .destinationId(destinationId16)
+                .addDestinationId(destinationId16)
                 .subscriptionId(subscriptionId6)
                 .emailTo("mobileb@us.ibm.com")
-                .sourceId(sourceId)
+                .addSourceId(sourceId)
                 .notificationId(notificationID)
                 .subject("Metric Test")
                 .build();
@@ -2738,11 +2740,11 @@ public class EventNotificationsExamples {
               .destinationType("smtp_custom")
               .gte("2026-06-08T17:18:43Z")
               .lte("2026-06-09T11:55:22Z")
-              .destinationId(destinationId16)
+              .addDestinationId(destinationId16)
               .subscriptionId(subscriptionId6)
               .emailTo("mobileb@us.ibm.com")
               .notificationId(notificationID)
-              .sourceId(sourceId)
+              .addSourceId(sourceId)
               .subject("Bounce Metrics")
               .build();
 
@@ -2762,11 +2764,11 @@ public class EventNotificationsExamples {
               .instanceId(instanceId)
               .gte("2026-06-08T17:18:43Z")
               .lte("2026-06-09T11:55:22Z")
-              .smtpConfigId(smtpConfigID)
+              .addSmtpConfigId(smtpConfigID)
               .subscriptionId(subscriptionId6)
               .emailTo("mobileb@us.ibm.com")
               .notificationId(notificationID)
-              .sourceId(sourceId)
+              .addSourceId(sourceId)
               .subject("Bounce Metrics")
               .build();
 
@@ -2776,6 +2778,122 @@ public class EventNotificationsExamples {
       BounceMetrics responseObj = response.getResult();
       System.out.println(responseObj);
       // end-bounce-metrics
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("getMetricsReports() result:");
+      // begin-get_metrics_reports
+      GetMetricsReportsOptions getMetricsReportsOptions = new GetMetricsReportsOptions.Builder()
+              .instanceId(instanceId)
+              .destinationType("smtp_custom")
+              .gte("2026-06-01T17:18:43Z")
+              .lte("2026-06-02T11:55:22Z")
+              .addDestinationId(destinationId16)
+              .subscriptionId(subscriptionId6)
+              .emailTo("mobileb@us.ibm.com")
+              .addSourceId(sourceId)
+              .notificationId(notificationID)
+              .subject("Metric Test")
+              .limit(10L)
+              .offset(0L)
+              .build();
+
+      Response<MetricsReports> response = eventNotificationsService.getMetricsReports(getMetricsReportsOptions).execute();
+      MetricsReports responseObj = response.getResult();
+      System.out.println(responseObj);
+      // end-get_metrics_reports
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("createDomain() result:");
+      // begin-create_domain
+      CreateDomainOptions createDomainOptions = new CreateDomainOptions.Builder()
+              .instanceId(instanceId)
+              .domain(domainName)
+              .description("Domain description for testing")
+              .build();
+
+      Response<DomainResponse> response = eventNotificationsService.createDomain(createDomainOptions).execute();
+      DomainResponse domainResponse = response.getResult();
+      domainId = domainResponse.getId();
+      System.out.println(domainResponse);
+      // end-create_domain
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("listDomains() result:");
+      // begin-list_domains
+      ListDomainsOptions listDomainsOptions = new ListDomainsOptions.Builder()
+              .instanceId(instanceId)
+              .limit(10L)
+              .offset(0L)
+              .build();
+
+      Response<DomainsList> response = eventNotificationsService.listDomains(listDomainsOptions).execute();
+      DomainsList domainsList = response.getResult();
+      System.out.println(domainsList);
+      // end-list_domains
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("getDomain() result:");
+      // begin-get_domain
+      GetDomainOptions getDomainOptions = new GetDomainOptions.Builder()
+              .instanceId(instanceId)
+              .id(domainId)
+              .build();
+
+      Response<DomainResponse> response = eventNotificationsService.getDomain(getDomainOptions).execute();
+      DomainResponse domainResponse = response.getResult();
+      System.out.println(domainResponse);
+      // end-get_domain
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("updateDomain() result:");
+      // begin-update_domain
+      UpdateDomainOptions updateDomainOptions = new UpdateDomainOptions.Builder()
+              .instanceId(instanceId)
+              .id(domainId)
+              .description("Updated domain description")
+              .build();
+
+      Response<DomainResponse> response = eventNotificationsService.updateDomain(updateDomainOptions).execute();
+      DomainResponse domainResponse = response.getResult();
+      System.out.println(domainResponse);
+      // end-update_domain
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("verifyDomain() result:");
+      // begin-verify_domain
+      VerifyDomainOptions verifyDomainOptions = new VerifyDomainOptions.Builder()
+              .instanceId(instanceId)
+              .id(domainId)
+              .build();
+
+      Response<DomainVerificationResponse> response = eventNotificationsService.verifyDomain(verifyDomainOptions).execute();
+      DomainVerificationResponse domainVerificationResponse = response.getResult();
+      System.out.println(domainVerificationResponse);
+      // end-verify_domain
     } catch (ServiceResponseException e) {
       logger.error(String.format("Service returned status code %s: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
@@ -3361,6 +3479,22 @@ public class EventNotificationsExamples {
       logger.error(String.format("Service returned status code %s: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
 
+    }
+
+    try {
+      System.out.println("deleteDomain() result:");
+      // begin-delete_domain
+      DeleteDomainOptions deleteDomainOptions = new DeleteDomainOptions.Builder()
+              .instanceId(instanceId)
+              .id(domainId)
+              .build();
+
+      Response<Void> response = eventNotificationsService.deleteDomain(deleteDomainOptions).execute();
+      // end-delete_domain
+      System.out.printf("deleteDomain() response status code: %d%n", response.getStatusCode());
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
   }
 }

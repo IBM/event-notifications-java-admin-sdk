@@ -34,13 +34,15 @@ public class CreateSmtpConfigurationOptionsTest {
     CreateSmtpConfigurationOptions createSmtpConfigurationOptionsModel = new CreateSmtpConfigurationOptions.Builder()
       .instanceId("testString")
       .name("testString")
-      .domain("testString")
       .description("testString")
+      .domain("testString")
+      .domainId("testString")
       .build();
     assertEquals(createSmtpConfigurationOptionsModel.instanceId(), "testString");
     assertEquals(createSmtpConfigurationOptionsModel.name(), "testString");
-    assertEquals(createSmtpConfigurationOptionsModel.domain(), "testString");
     assertEquals(createSmtpConfigurationOptionsModel.description(), "testString");
+    assertEquals(createSmtpConfigurationOptionsModel.domain(), "testString");
+    assertEquals(createSmtpConfigurationOptionsModel.domainId(), "testString");
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

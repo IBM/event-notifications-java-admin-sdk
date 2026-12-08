@@ -13,7 +13,8 @@
 package com.ibm.cloud.eventnotifications.event_notifications.v1.model;
 
 /**
- * Payload describing a custom Domain Email destination configuration.
+ * Payload describing a custom Domain Email destination configuration. In a request, pass either domain or domain_id,
+ * but not both. The response includes both.
  */
 public class DestinationConfigOneOfCustomDomainEmailDestinationConfig extends DestinationConfigOneOf {
 
@@ -23,6 +24,7 @@ public class DestinationConfigOneOfCustomDomainEmailDestinationConfig extends De
    */
   public static class Builder {
     private String domain;
+    private String domainId;
     private DKIMAttributes dkim;
     private SPFAttributes spf;
 
@@ -33,6 +35,7 @@ public class DestinationConfigOneOfCustomDomainEmailDestinationConfig extends De
      */
     public Builder(DestinationConfigOneOf destinationConfigOneOfCustomDomainEmailDestinationConfig) {
       this.domain = destinationConfigOneOfCustomDomainEmailDestinationConfig.domain;
+      this.domainId = destinationConfigOneOfCustomDomainEmailDestinationConfig.domainId;
       this.dkim = destinationConfigOneOfCustomDomainEmailDestinationConfig.dkim;
       this.spf = destinationConfigOneOfCustomDomainEmailDestinationConfig.spf;
     }
@@ -41,15 +44,6 @@ public class DestinationConfigOneOfCustomDomainEmailDestinationConfig extends De
      * Instantiates a new builder.
      */
     public Builder() {
-    }
-
-    /**
-     * Instantiates a new builder with required properties.
-     *
-     * @param domain the domain
-     */
-    public Builder(String domain) {
-      this.domain = domain;
     }
 
     /**
@@ -69,6 +63,17 @@ public class DestinationConfigOneOfCustomDomainEmailDestinationConfig extends De
      */
     public Builder domain(String domain) {
       this.domain = domain;
+      return this;
+    }
+
+    /**
+     * Set the domainId.
+     *
+     * @param domainId the domainId
+     * @return the DestinationConfigOneOfCustomDomainEmailDestinationConfig builder
+     */
+    public Builder domainId(String domainId) {
+      this.domainId = domainId;
       return this;
     }
 
@@ -98,9 +103,8 @@ public class DestinationConfigOneOfCustomDomainEmailDestinationConfig extends De
   protected DestinationConfigOneOfCustomDomainEmailDestinationConfig() { }
 
   protected DestinationConfigOneOfCustomDomainEmailDestinationConfig(Builder builder) {
-    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.domain,
-      "domain cannot be null");
     domain = builder.domain;
+    domainId = builder.domainId;
     dkim = builder.dkim;
     spf = builder.spf;
   }
