@@ -29,6 +29,8 @@ public class SMTPConfiguration extends GenericModel {
   @SerializedName("domain_id")
   protected String domainId;
   protected SMTPConfig config;
+  @SerializedName("pool_id")
+  protected String poolId;
   @SerializedName("updated_at")
   protected Date updatedAt;
 
@@ -98,6 +100,17 @@ public class SMTPConfiguration extends GenericModel {
    */
   public SMTPConfig getConfig() {
     return config;
+  }
+
+  /**
+   * Gets the poolId.
+   *
+   * ID of the IP pool assigned to the SMTP configuration.
+   *
+   * @return the poolId
+   */
+  public String getPoolId() {
+    return poolId;
   }
 
   /**

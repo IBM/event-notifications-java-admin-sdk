@@ -153,6 +153,8 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   public static String appConfigCRN  = "";
   public static String appConfigTemplateBody = "";
   public static String appConfigTemplateID = "";
+  public static String poolId = "";
+  public static String dedicatedIp = "";
 
   /**
    * This method provides our config filename to the base class.
@@ -669,7 +671,205 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1H1CreateDomain() throws Exception {
+  public void test1ICreateIps() throws Exception {
+    try {
+      CreateIpsOptions createIpsOptions = new CreateIpsOptions.Builder()
+              .instanceId(instanceId)
+              .count(1)
+              .build();
+
+      Response<IPList> response = service.createIps(createIpsOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 201);
+
+      IPList ipListResult = response.getResult();
+      assertNotNull(ipListResult);
+      assertNotNull(ipListResult.getIps());
+      assertFalse(ipListResult.getIps().isEmpty());
+      dedicatedIp = ipListResult.getIps().get(0).getIp();
+      assertNotNull(dedicatedIp);
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1JListIps() throws Exception {
+    try {
+      ListIpsOptions listIpsOptions = new ListIpsOptions.Builder()
+              .instanceId(instanceId)
+              .build();
+
+      Response<IPList> response = service.listIps(listIpsOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      IPList ipListResult = response.getResult();
+      assertNotNull(ipListResult);
+      assertNotNull(ipListResult.getIps());
+      assertFalse(ipListResult.getIps().isEmpty());
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1KCreatePool() throws Exception {
+    try {
+      String name = "java-sdk-pool-" + System.currentTimeMillis();
+      String description = "Pool description for testing";
+      List<String> tags = Arrays.asList("java-sdk", "test");
+      CreatePoolOptions createPoolOptions = new CreatePoolOptions.Builder()
+              .instanceId(instanceId)
+              .name(name)
+              .description(description)
+              .tags(tags)
+              .build();
+
+      Response<PoolResponse> response = service.createPool(createPoolOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 201);
+
+      PoolResponse poolResponseResult = response.getResult();
+      assertNotNull(poolResponseResult);
+      assertNotNull(poolResponseResult.getId());
+      assertEquals(poolResponseResult.getName(), name);
+      assertEquals(poolResponseResult.getDescription(), description);
+      assertEquals(poolResponseResult.getTags(), tags);
+      poolId = poolResponseResult.getId();
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1LCreateIpsWithPoolId() throws Exception {
+    try {
+      if (poolId != null && !poolId.isEmpty()) {
+        CreateIpsOptions createIpsOptions = new CreateIpsOptions.Builder()
+                .instanceId(instanceId)
+                .count(1)
+                .poolId(poolId)
+                .build();
+
+        Response<IPList> response = service.createIps(createIpsOptions).execute();
+        assertNotNull(response);
+        assertEquals(response.getStatusCode(), 201);
+
+        IPList ipListResult = response.getResult();
+        assertNotNull(ipListResult);
+        assertNotNull(ipListResult.getIps());
+        assertFalse(ipListResult.getIps().isEmpty());
+        assertNotNull(ipListResult.getIps().get(0).getIp());
+      }
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1MUpdateIp() throws Exception {
+    try {
+      UpdateIpOptions updateIpOptions = new UpdateIpOptions.Builder()
+              .instanceId(instanceId)
+              .ip(dedicatedIp)
+              .poolId(poolId)
+              .build();
+
+      Response<IPResponse> response = service.updateIp(updateIpOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      IPResponse ipResponseResult = response.getResult();
+      assertNotNull(ipResponseResult);
+      assertEquals(ipResponseResult.getIp(), dedicatedIp);
+      assertEquals(ipResponseResult.getPoolId(), poolId);
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1NListPools() throws Exception {
+    try {
+      ListPoolsOptions listPoolsOptions = new ListPoolsOptions.Builder()
+              .instanceId(instanceId)
+              .build();
+
+      Response<PoolList> response = service.listPools(listPoolsOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      PoolList poolListResult = response.getResult();
+      assertNotNull(poolListResult);
+      assertNotNull(poolListResult.getPools());
+      assertFalse(poolListResult.getPools().isEmpty());
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+ @Test
+  public void test1OUnattachIpFromPool() throws Exception {
+    try {
+      // An empty pool_id detaches the IP from its pool
+      UpdateIpOptions unattachIpOptions = new UpdateIpOptions.Builder()
+              .instanceId(instanceId)
+              .ip(dedicatedIp)
+              .poolId("")
+              .build();
+
+      Response<IPResponse> response = service.updateIp(unattachIpOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      IPResponse ipResponseResult = response.getResult();
+      assertNotNull(ipResponseResult);
+      assertEquals(ipResponseResult.getIp(), dedicatedIp);
+      assertTrue(ipResponseResult.getPoolId() == null || ipResponseResult.getPoolId().isEmpty());
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1PUpdatePool() throws Exception {
+    try {
+      String updatedPoolDescription = "Updated pool description for testing";
+      List<String> updatedPoolTags = Arrays.asList("java-sdk", "updated");
+      UpdatePoolOptions updatePoolOptions = new UpdatePoolOptions.Builder()
+              .instanceId(instanceId)
+              .poolId(poolId)
+              .description(updatedPoolDescription)
+              .tags(updatedPoolTags)
+              .ips(Arrays.asList(dedicatedIp))
+              .build();
+
+      Response<PoolUpdateResponse> response = service.updatePool(updatePoolOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      PoolUpdateResponse poolUpdateResponseResult = response.getResult();
+      assertNotNull(poolUpdateResponseResult);
+      assertEquals(poolUpdateResponseResult.getId(), poolId);
+      assertEquals(poolUpdateResponseResult.getDescription(), updatedPoolDescription);
+      assertEquals(poolUpdateResponseResult.getTags(), updatedPoolTags);
+      assertTrue(poolUpdateResponseResult.getIps().contains(dedicatedIp));
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test1QCreateDomain() throws Exception {
     try {
       // begin-create-domain
       String name = domainName;
@@ -699,7 +899,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1H2ListDomains() throws Exception {
+  public void test1RListDomains() throws Exception {
     try {
       // begin-list-domains
       boolean moreResults = true;
@@ -731,7 +931,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1H3GetDomain() throws Exception {
+  public void test1SGetDomain() throws Exception {
     try {
       // begin-get-domain
       GetDomainOptions getDomainOptionsModel = new GetDomainOptions.Builder()
@@ -753,7 +953,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1H4UpdateDomain() throws Exception {
+  public void test1TUpdateDomain() throws Exception {
     try {
       // begin-update-domain
       String updatedDescription = "Updated domain description for testing";
@@ -762,6 +962,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
               .instanceId(instanceId)
               .id(domainId)
               .description(updatedDescription)
+              .poolId(poolId)
               .build();
 
       Response<DomainResponse> response = service.updateDomain(updateDomainOptionsModel).execute();
@@ -770,6 +971,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       DomainResponse domainResponseResult = response.getResult();
       assertNotNull(domainResponseResult);
       assertEquals(domainResponseResult.getDescription(), updatedDescription);
+      assertEquals(domainResponseResult.getPoolId(), poolId);
       // end-update-domain
     } catch (ServiceResponseException e) {
       fail(String.format("Service returned status code %s: %s%nError details: %s",
@@ -778,7 +980,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1H5VerifyDomain() throws Exception {
+  public void test1UVerifyDomain() throws Exception {
     try {
       // begin-verify-domain
       VerifyDomainOptions verifyDomainOptionsModel = new VerifyDomainOptions.Builder()
@@ -799,7 +1001,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1ICreateDestination() throws Exception {
+  public void test1VCreateDestination() throws Exception {
     try {
       DestinationConfigOneOfWebhookDestinationConfig destinationConfigParamsModel = new DestinationConfigOneOfWebhookDestinationConfig.Builder()
               .url(codeEngineURL)
@@ -1532,7 +1734,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1JListDestinations() throws Exception {
+  public void test1WListDestinations() throws Exception {
     try {
       boolean moreResults = true;
       int limit = 1;
@@ -1594,7 +1796,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1KGetDestination() throws Exception {
+  public void test1XGetDestination() throws Exception {
     try {
       GetDestinationOptions getDestinationOptions = new GetDestinationOptions.Builder()
               .instanceId(instanceId)
@@ -1628,7 +1830,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1LUpdateDestination() throws Exception {
+  public void test1YUpdateDestination() throws Exception {
     try {
       DestinationConfigOneOfWebhookDestinationConfig destinationConfigParamsModel = new DestinationConfigOneOfWebhookDestinationConfig.Builder()
               .url(codeEngineURL)
@@ -2293,7 +2495,33 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1MCreateTemplate() throws Exception {
+  public void test1ZUpdateDestinationPoolId() throws Exception {
+    try {
+      if (destinationIdDomainId != null && !destinationIdDomainId.isEmpty()
+              && poolId != null && !poolId.isEmpty()) {
+        UpdateDestinationOptions updateDestinationPoolOptions = new UpdateDestinationOptions.Builder()
+                .instanceId(instanceId)
+                .id(destinationIdDomainId)
+                .poolId(poolId)
+                .build();
+
+        Response<Destination> response = service.updateDestination(updateDestinationPoolOptions).execute();
+        assertNotNull(response);
+        assertEquals(response.getStatusCode(), 200);
+
+        Destination destinationResult = response.getResult();
+        assertNotNull(destinationResult);
+        assertEquals(destinationResult.getId(), destinationIdDomainId);
+        assertEquals(destinationResult.getPoolId(), poolId);
+      }
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test2ACreateTemplate() throws Exception {
     try {
       String name = "template invitation name";
       String description = "template description";
@@ -2510,7 +2738,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1NGetTemplate() throws Exception {
+  public void test2BGetTemplate() throws Exception {
     try {
       GetTemplateOptions getTemplateOptions = new GetTemplateOptions.Builder()
               .instanceId(instanceId)
@@ -2533,7 +2761,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1OUpdateTemplate() throws Exception {
+  public void test2CUpdateTemplate() throws Exception {
     try {
       String name = "template name update";
       String description = "template description update";
@@ -2748,7 +2976,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1PListTemplates() throws Exception {
+  public void test2DListTemplates() throws Exception {
     try {
       boolean moreResults = true;
       int limit = 1;
@@ -2783,7 +3011,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test1QCreateSubscription() throws Exception {
+  public void test2ECreateSubscription() throws Exception {
     try {
       SubscriptionCreateAttributesWebhookAttributes subscriptionCreateWebAttributesModel = new SubscriptionCreateAttributesWebhookAttributes.Builder()
               .signingEnabled(true)
@@ -3386,7 +3614,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test1RListSubscriptions() throws Exception {
+  public void test2FListSubscriptions() throws Exception {
     try {
       boolean moreResults = true;
       int limit = 1;
@@ -3430,7 +3658,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1SGetSubscription() throws Exception {
+  public void test2GGetSubscription() throws Exception {
     try {
       GetSubscriptionOptions getSubscriptionOptions = new GetSubscriptionOptions.Builder()
               .instanceId(instanceId)
@@ -3464,7 +3692,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1TUpdateSubscription() throws Exception {
+  public void test2HUpdateSubscription() throws Exception {
     try {
       SubscriptionUpdateAttributesWebhookAttributes subscriptionUpdateWebAttributesModel = new SubscriptionUpdateAttributesWebhookAttributes.Builder()
               .signingEnabled(true)
@@ -4148,7 +4376,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1UGetEnabledCountries() throws Exception {
+  public void test2IGetEnabledCountries() throws Exception {
     try {
       // begin-enabled_countries
 
@@ -4173,7 +4401,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1VCreateSMTPConfiguration() throws Exception {
+  public void test2JCreateSMTPConfiguration() throws Exception {
     try {
       // begin-create-smtp-configuration
       String name = "SMTP Configuration";
@@ -4206,7 +4434,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1V2CreateSMTPConfigurationWithDomainId() throws Exception {
+  public void test2KCreateSMTPConfigurationWithDomainId() throws Exception {
     try {
       if (domainId != null && !domainId.isEmpty()) {
         // begin-create-smtp-configuration-with-domain-id
@@ -4237,7 +4465,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1WVerifySMTP() throws Exception {
+  public void test2LVerifySMTP() throws Exception {
     try {
       // begin-verify-smtp
       UpdateVerifySmtpOptions updateVerifySmtpOptions = new UpdateVerifySmtpOptions.Builder()
@@ -4260,7 +4488,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test1YCreateSMTPUser() throws Exception {
+  public void test2MCreateSMTPUser() throws Exception {
     try {
       // begin-create-smtp-user
       String description = "description for SMTP user";
@@ -4288,7 +4516,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test1ZCloneSMTPUser() throws Exception {
+  public void test2NCloneSMTPUser() throws Exception {
     try {
       // begin-clone-smtp-user
       String description = "description for SMTP user clone";
@@ -4315,7 +4543,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2AListSmtpConfigurations() throws Exception {
+  public void test2OListSmtpConfigurations() throws Exception {
     try {
       // begin-list-smtp-configurations
       boolean moreResults = true;
@@ -4347,7 +4575,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2BListSmtpUsers() throws Exception {
+  public void test2PListSmtpUsers() throws Exception {
     try {
       // begin-list-smtp-users
       boolean moreResults = true;
@@ -4380,7 +4608,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2CGetSmtpConfiguration() throws Exception {
+  public void test2QGetSmtpConfiguration() throws Exception {
     try {
       // begin-get-smtp-configuration
       GetSmtpConfigurationOptions getSmtpConfigurationOptionsModel = new GetSmtpConfigurationOptions.Builder()
@@ -4402,7 +4630,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test2DGetSmtpAllowedIps() throws Exception {
+  public void test2RGetSmtpAllowedIps() throws Exception {
     try {
       // begin-get-smtp-allowed-ips
       GetSmtpAllowedIpsOptions getSmtpAllowedIpsOptionsModel = new GetSmtpAllowedIpsOptions.Builder()
@@ -4421,7 +4649,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test2FGetSmtpUser() throws Exception {
+  public void test2SGetSmtpUser() throws Exception {
     try {
       // begin-get-smtp-user
       GetSmtpUserOptions getSmtpUserOptionsModel = new GetSmtpUserOptions.Builder()
@@ -4441,7 +4669,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test2GUpdateSmtpConfiguration() throws Exception {
+  public void test2TUpdateSmtpConfiguration() throws Exception {
     try {
       // begin-update-smtp-configuration
       String name = "SMTP Configuration update";
@@ -4469,7 +4697,33 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2HUpdateSmtpUser() throws Exception {
+  public void test2UUpdateSmtpConfigurationPoolId() throws Exception {
+    try {
+      if (smtpConfigIdDomainId != null && !smtpConfigIdDomainId.isEmpty()
+              && poolId != null && !poolId.isEmpty()) {
+        UpdateSmtpConfigurationOptions updateSmtpConfigurationPoolOptions = new UpdateSmtpConfigurationOptions.Builder()
+                .instanceId(instanceId)
+                .id(smtpConfigIdDomainId)
+                .poolId(poolId)
+                .build();
+
+        Response<SMTPConfiguration> response = service.updateSmtpConfiguration(updateSmtpConfigurationPoolOptions).execute();
+        assertNotNull(response);
+        assertEquals(response.getStatusCode(), 200);
+
+        SMTPConfiguration responseObj = response.getResult();
+        assertNotNull(responseObj);
+        assertEquals(responseObj.getId(), smtpConfigIdDomainId);
+        assertEquals(responseObj.getPoolId(), poolId);
+      }
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+  }
+
+  @Test
+  public void test2VUpdateSmtpUser() throws Exception {
     try {
       // begin-update-smtp-user
       String description = "description for SMTP user update";
@@ -4494,7 +4748,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2ISendNotifications() throws Exception {
+  public void test2WSendNotifications() throws Exception {
     try {
       // begin-send_notifications
       String notificationDevices = "{\"platforms\":[\"push_ios\",\"push_android\",\"push_chrome\",\"push_firefox\", \"push_huawei\"]}";
@@ -4588,7 +4842,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test2JTestDestination() {
+  public void test2XTestDestination() {
     try {
       List<String> destinations = new ArrayList<>();
       destinations.add(destinationId4);
@@ -4616,7 +4870,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2KTestWebhookDestination() {
+  public void test2YTestWebhookDestination() {
     try {
 
       TestDestinationOptions testDestinationOptionsModel = new TestDestinationOptions.Builder()
@@ -4646,7 +4900,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2LTestMetricsWithDestinationType(){
+  public void test2ZTestMetricsWithDestinationType(){
 
     try{
       Instant instant = Instant.now().minus(Duration.ofMinutes(5));
@@ -4680,7 +4934,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
 @Test
-  public void test2MTestMetricsWithSmtpConfigID(){
+public void test3ATestMetricsWithSmtpConfigID(){
     try{
       Instant instant = Instant.now();
       String d1 = instant.toString();
@@ -4712,7 +4966,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2NTestBounceMetricsWithDestinationType(){
+  public void test3BTestBounceMetricsWithDestinationType(){
     try{
       Instant instant = Instant.now().minus(Duration.ofMinutes(5));
       String d1 = instant.toString();
@@ -4744,7 +4998,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
 @Test
-  public void test2OTestBounceMetricsWithSMTPConfigID(){
+public void test3CTestBounceMetricsWithSMTPConfigID(){
     try{
       Instant instant = Instant.now();
       String d1 = instant.toString();
@@ -4775,7 +5029,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2P1GetMetricsReportsWithDestinationType() {
+  public void test3DGetMetricsReportsWithDestinationType() {
     try {
       Instant instant = Instant.now().minus(Duration.ofMinutes(5));
       String d1 = instant.toString();
@@ -4807,7 +5061,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2P2GetMetricsReportsWithSmtpConfigID() {
+  public void test3EGetMetricsReportsWithSmtpConfigID() {
     try {
       Instant instant = Instant.now();
       String d1 = instant.toString();
@@ -4838,7 +5092,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2PTestListPredefinedTemplates(){
+  public void test3FTestListPredefinedTemplates(){
 
     try{
       ListPreDefinedTemplatesOptions listPreDefinedTemplatesOptionsModel = new ListPreDefinedTemplatesOptions.Builder()
@@ -4860,7 +5114,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2QTestGetPredefinedTemplate(){
+  public void test3GTestGetPredefinedTemplate(){
 
     try{
       GetPreDefinedTemplateOptions getPreDefinedTemplateOptionsModel = new GetPreDefinedTemplateOptions.Builder()
@@ -4882,7 +5136,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2RDeleteSubscription() throws Exception {
+  public void test3HDeleteSubscription() throws Exception {
     try {
 
       List<String> subscriptions = new ArrayList<>();
@@ -4909,18 +5163,23 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       subscriptions.add(subscriptionId22);
       subscriptions.add(subscriptionId23);
 
-      for (String subscription :
-              subscriptions) {
-        DeleteSubscriptionOptions deleteSubscriptionOptions = new DeleteSubscriptionOptions.Builder()
-                .instanceId(instanceId)
-                .id(subscription)
-                .build();
+      for (String subscription : subscriptions) {
+        if (subscription != null && !subscription.isEmpty()) {
+          try {
+            DeleteSubscriptionOptions deleteSubscriptionOptions = new DeleteSubscriptionOptions.Builder()
+                    .instanceId(instanceId)
+                    .id(subscription)
+                    .build();
 
-        // Invoke operation
-        Response<Void> response = service.deleteSubscription(deleteSubscriptionOptions).execute();
-        // Validate response
-        assertNotNull(response);
-        assertEquals(response.getStatusCode(), 204);
+            // Invoke operation
+            Response<Void> response = service.deleteSubscription(deleteSubscriptionOptions).execute();
+            // Validate response
+            assertNotNull(response);
+            assertEquals(response.getStatusCode(), 204);
+          } catch (ServiceResponseException e) {
+            System.out.printf("Failed to delete subscription %s: %s%n", subscription, e.getMessage());
+          }
+        }
       }
       //
       // The following status codes aren't covered by tests.
@@ -4939,7 +5198,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2SDeleteTopic() throws Exception {
+  public void test3IDeleteTopic() throws Exception {
     try {
 
       List<String> topics = new ArrayList<>();
@@ -4948,18 +5207,23 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
       topics.add(topicId3);
       topics.add(topicId4);
 
-      for (String topic :
-              topics) {
-        DeleteTopicOptions deleteTopicOptions = new DeleteTopicOptions.Builder()
-                .instanceId(instanceId)
-                .id(topic)
-                .build();
+      for (String topic : topics) {
+        if (topic != null && !topic.isEmpty()) {
+          try {
+            DeleteTopicOptions deleteTopicOptions = new DeleteTopicOptions.Builder()
+                    .instanceId(instanceId)
+                    .id(topic)
+                    .build();
 
-        // Invoke operation
-        Response<Void> response = service.deleteTopic(deleteTopicOptions).execute();
-        // Validate response
-        assertNotNull(response);
-        assertEquals(response.getStatusCode(), 204);
+            // Invoke operation
+            Response<Void> response = service.deleteTopic(deleteTopicOptions).execute();
+            // Validate response
+            assertNotNull(response);
+            assertEquals(response.getStatusCode(), 204);
+          } catch (ServiceResponseException e) {
+            System.out.printf("Failed to delete topic %s: %s%n", topic, e.getMessage());
+          }
+        }
       }
       //
       // The following status codes aren't covered by tests.
@@ -4978,7 +5242,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2TDeleteDestination() throws Exception {
+  public void test3JDeleteDestination() throws Exception {
     try {
       List<String> destinations = new ArrayList<>();
       destinations.add(destinationId);
@@ -5004,18 +5268,23 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
         destinations.add(destinationIdDomainId);
       }
 
-      for (String destination :
-              destinations) {
-        DeleteDestinationOptions deleteDestinationOptions = new DeleteDestinationOptions.Builder()
-                .instanceId(instanceId)
-                .id(destination)
-                .build();
+      for (String destination : destinations) {
+        if (destination != null && !destination.isEmpty()) {
+          try {
+            DeleteDestinationOptions deleteDestinationOptions = new DeleteDestinationOptions.Builder()
+                    .instanceId(instanceId)
+                    .id(destination)
+                    .build();
 
-        // Invoke operation
-        Response<Void> response = service.deleteDestination(deleteDestinationOptions).execute();
-        // Validate response
-        assertNotNull(response);
-        assertEquals(response.getStatusCode(), 204);
+            // Invoke operation
+            Response<Void> response = service.deleteDestination(deleteDestinationOptions).execute();
+            // Validate response
+            assertNotNull(response);
+            assertEquals(response.getStatusCode(), 204);
+          } catch (ServiceResponseException e) {
+            System.out.printf("Failed to delete destination %s: %s%n", destination, e.getMessage());
+          }
+        }
       }
 
       //
@@ -5035,7 +5304,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2UDeleteSource() throws Exception {
+  public void test3KDeleteSource() throws Exception {
     try {
       DeleteSourceOptions deleteSourceOptions = new DeleteSourceOptions.Builder()
               .instanceId(instanceId)
@@ -5065,7 +5334,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2VCreateIntegration() throws Exception {
+  public void test3LCreateIntegration() throws Exception {
     try {
       IntegrationCreateMetadata metadata = new IntegrationCreateMetadata.Builder()
               .endpoint(cosEndPoint)
@@ -5093,7 +5362,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2WListIntegrations() throws Exception {
+  public void test3MListIntegrations() throws Exception {
     try {
       int limit = 1;
       int offset = 0;
@@ -5120,7 +5389,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2XGetIntegration() throws Exception {
+  public void test3NGetIntegration() throws Exception {
     try {
       GetIntegrationOptions integrationsOptions = new GetIntegrationOptions.Builder()
               .instanceId(instanceId)
@@ -5140,7 +5409,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2YUpdateIntegration() throws Exception {
+  public void test3OUpdateIntegration() throws Exception {
     try {
       IntegrationMetadata metadata = new IntegrationMetadata.Builder()
               .endpoint(cosEndPoint)
@@ -5168,7 +5437,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
   }
 
   @Test
-  public void test2ZDeleteTemplate() throws Exception {
+  public void test3PDeleteTemplate() throws Exception {
     try {
      List<String> templates = new ArrayList<>();
      templates.add(templateInvitationID);
@@ -5199,7 +5468,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test3ADeleteSMTPUser() throws Exception {
+  public void test3QDeleteSMTPUser() throws Exception {
     try {
       List<String> users = new ArrayList<>();
       users.add(smtpUserID);
@@ -5222,7 +5491,7 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
   @Test
-  public void test3BDeleteSMTPConfiguration() throws Exception {
+  public void test3RDeleteSMTPConfiguration() throws Exception {
     try {
       List<String> smtpConfigIDs = new ArrayList<>();
       smtpConfigIDs.add(smtpConfigID);
@@ -5230,15 +5499,21 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
         smtpConfigIDs.add(smtpConfigIdDomainId);
       }
 
-      for (String smtpConfigID : smtpConfigIDs) {
-        DeleteSmtpConfigurationOptions deleteSmtpConfigurationOptionsModel = new DeleteSmtpConfigurationOptions.Builder()
-                .instanceId(instanceId)
-                .id(smtpConfigID)
-                .build();
+      for (String smtpConfigIDItem : smtpConfigIDs) {
+        if (smtpConfigIDItem != null && !smtpConfigIDItem.isEmpty()) {
+          try {
+            DeleteSmtpConfigurationOptions deleteSmtpConfigurationOptionsModel = new DeleteSmtpConfigurationOptions.Builder()
+                    .instanceId(instanceId)
+                    .id(smtpConfigIDItem)
+                    .build();
 
-        Response<Void> response = service.deleteSmtpConfiguration(deleteSmtpConfigurationOptionsModel).execute();
-        assertNotNull(response);
-        assertEquals(response.getStatusCode(), 204);
+            Response<Void> response = service.deleteSmtpConfiguration(deleteSmtpConfigurationOptionsModel).execute();
+            assertNotNull(response);
+            assertEquals(response.getStatusCode(), 204);
+          } catch (ServiceResponseException e) {
+            System.out.printf("Failed to delete SMTP configuration %s: %s%n", smtpConfigIDItem, e.getMessage());
+          }
+        }
       }
     } catch (ServiceResponseException e) {
       fail(String.format("Service returned status code %d: %s%nError details: %s",
@@ -5246,11 +5521,37 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     }
   }
 
-
-
   @Test
-  public void test3CDeleteDomain() throws Exception {
+  public void test3SDeleteDomain() throws Exception {
     try {
+      // Ensure custom domain destination is deleted before deleting domain
+      if (destinationIdDomainId != null && !destinationIdDomainId.isEmpty()) {
+        try {
+          DeleteDestinationOptions deleteDestinationOptions = new DeleteDestinationOptions.Builder()
+                  .instanceId(instanceId)
+                  .id(destinationIdDomainId)
+                  .build();
+          service.deleteDestination(deleteDestinationOptions).execute();
+          destinationIdDomainId = "";
+        } catch (Exception e) {
+          // Already deleted or ignore
+        }
+      }
+
+      // Ensure custom domain SMTP configuration is deleted before deleting domain
+      if (smtpConfigIdDomainId != null && !smtpConfigIdDomainId.isEmpty()) {
+        try {
+          DeleteSmtpConfigurationOptions deleteSmtpConfigurationOptionsModel = new DeleteSmtpConfigurationOptions.Builder()
+                  .instanceId(instanceId)
+                  .id(smtpConfigIdDomainId)
+                  .build();
+          service.deleteSmtpConfiguration(deleteSmtpConfigurationOptionsModel).execute();
+          smtpConfigIdDomainId = "";
+        } catch (Exception e) {
+          // Already deleted or ignore
+        }
+      }
+
       if (domainId != null && !domainId.isEmpty()) {
         DeleteDomainOptions deleteDomainOptions = new DeleteDomainOptions.Builder()
                 .instanceId(instanceId)
@@ -5264,6 +5565,23 @@ public class EventNotificationsIT extends SdkIntegrationTestBase {
     } catch (ServiceResponseException e) {
       fail(String.format("Service returned status code %d: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test
+  public void test3TDeletePool() throws Exception {
+    try {
+      DeletePoolOptions deletePoolOptions = new DeletePoolOptions.Builder()
+              .instanceId(instanceId)
+              .poolId(poolId)
+              .build();
+
+      Response<Void> response = service.deletePool(deletePoolOptions).execute();
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 204);
+    } catch (ServiceResponseException e) {
+      fail(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
   }
 

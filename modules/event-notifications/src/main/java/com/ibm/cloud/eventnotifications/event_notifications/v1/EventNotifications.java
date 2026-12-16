@@ -23,6 +23,8 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.BounceMetri
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateIntegrationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateIpsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreatePoolOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSmtpUserOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSourcesOptions;
@@ -32,6 +34,7 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateTempl
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateTopicOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteDomainOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeletePoolOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSmtpUserOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSourceOptions;
@@ -65,12 +68,16 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetSourceOp
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetSubscriptionOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetTemplateOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetTopicOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IPList;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IPResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationCreateResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationGetResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationList;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListDestinationsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListDomainsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListIntegrationsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListIpsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListPoolsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListPreDefinedTemplatesOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListSmtpConfigurationsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListSmtpUsersOptions;
@@ -82,6 +89,9 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListTopicsO
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.Metrics;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.MetricsReports;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.NotificationResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PoolList;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PoolResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PoolUpdateResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PredefinedTemplatesList;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ReplaceIntegrationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ReplaceTemplateOptions;
@@ -112,6 +122,8 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.TopicRespon
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateEmailSandboxDestinationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateIpOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdatePoolOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSmtpUserOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSourceOptions;
@@ -1067,8 +1079,8 @@ public class EventNotifications extends BaseService {
   public ServiceCall<Destination> updateDestination(UpdateDestinationOptions updateDestinationOptions) {
     com.ibm.cloud.sdk.core.util.Validator.notNull(updateDestinationOptions,
       "updateDestinationOptions cannot be null");
-    com.ibm.cloud.sdk.core.util.Validator.isTrue((updateDestinationOptions.name() != null) || (updateDestinationOptions.description() != null) || (updateDestinationOptions.collectFailedEvents() != null) || (updateDestinationOptions.config() != null) || (updateDestinationOptions.certificate() != null) || (updateDestinationOptions.icon16x16() != null) || (updateDestinationOptions.icon16x162x() != null) || (updateDestinationOptions.icon32x32() != null) || (updateDestinationOptions.icon32x322x() != null) || (updateDestinationOptions.icon128x128() != null) || (updateDestinationOptions.icon128x1282x() != null),
-      "At least one of name, description, collectFailedEvents, config, certificate, icon16x16, icon16x162x, icon32x32, icon32x322x, icon128x128, or icon128x1282x must be supplied.");
+    com.ibm.cloud.sdk.core.util.Validator.isTrue((updateDestinationOptions.name() != null) || (updateDestinationOptions.description() != null) || (updateDestinationOptions.collectFailedEvents() != null) || (updateDestinationOptions.config() != null) || (updateDestinationOptions.certificate() != null) || (updateDestinationOptions.icon16x16() != null) || (updateDestinationOptions.icon16x162x() != null) || (updateDestinationOptions.icon32x32() != null) || (updateDestinationOptions.icon32x322x() != null) || (updateDestinationOptions.icon128x128() != null) || (updateDestinationOptions.icon128x1282x() != null) || (updateDestinationOptions.poolId() != null),
+      "At least one of name, description, collectFailedEvents, config, certificate, icon16x16, icon16x162x, icon32x32, icon32x322x, icon128x128, icon128x1282x, or poolId must be supplied.");
     Map<String, String> pathParamsMap = new HashMap<String, String>();
     pathParamsMap.put("instance_id", updateDestinationOptions.instanceId());
     pathParamsMap.put("id", updateDestinationOptions.id());
@@ -1119,6 +1131,9 @@ public class EventNotifications extends BaseService {
     if (updateDestinationOptions.icon128x1282x() != null) {
       okhttp3.RequestBody icon128x1282xBody = RequestUtils.inputStreamBody(updateDestinationOptions.icon128x1282x(), updateDestinationOptions.icon128x1282xContentType());
       multipartBuilder.addFormDataPart("icon_128x128_2x", "filename", icon128x1282xBody);
+    }
+    if (updateDestinationOptions.poolId() != null) {
+      multipartBuilder.addFormDataPart("pool_id", updateDestinationOptions.poolId());
     }
     builder.body(multipartBuilder.build());
     ResponseConverter<Destination> responseConverter =
@@ -1809,6 +1824,9 @@ public class EventNotifications extends BaseService {
     if (updateSmtpConfigurationOptions.description() != null) {
       contentJson.addProperty("description", updateSmtpConfigurationOptions.description());
     }
+    if (updateSmtpConfigurationOptions.poolId() != null) {
+      contentJson.addProperty("pool_id", updateSmtpConfigurationOptions.poolId());
+    }
     builder.bodyJson(contentJson);
     ResponseConverter<SMTPConfiguration> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SMTPConfiguration>() { }.getType());
@@ -2127,7 +2145,12 @@ public class EventNotifications extends BaseService {
     }
     builder.header("Accept", "application/json");
     final JsonObject contentJson = new JsonObject();
-    contentJson.addProperty("description", updateDomainOptions.description());
+    if (updateDomainOptions.description() != null) {
+      contentJson.addProperty("description", updateDomainOptions.description());
+    }
+    if (updateDomainOptions.poolId() != null) {
+      contentJson.addProperty("pool_id", updateDomainOptions.poolId());
+    }
     builder.bodyJson(contentJson);
     ResponseConverter<DomainResponse> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DomainResponse>() { }.getType());
@@ -2156,6 +2179,207 @@ public class EventNotifications extends BaseService {
     builder.header("Accept", "application/json");
     ResponseConverter<DomainVerificationResponse> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DomainVerificationResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Create dedicated IPs.
+   *
+   * Create dedicated IPs for the instance.
+   *
+   * @param createIpsOptions the {@link CreateIpsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link IPList}
+   */
+  public ServiceCall<IPList> createIps(CreateIpsOptions createIpsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(createIpsOptions,
+      "createIpsOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", createIpsOptions.instanceId());
+    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/ips", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "createIps");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    final JsonObject contentJson = new JsonObject();
+    contentJson.addProperty("count", createIpsOptions.count());
+    if (createIpsOptions.poolId() != null) {
+      contentJson.addProperty("pool_id", createIpsOptions.poolId());
+    }
+    builder.bodyJson(contentJson);
+    ResponseConverter<IPList> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<IPList>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * List dedicated IPs.
+   *
+   * List all dedicated IPs of the instance.
+   *
+   * @param listIpsOptions the {@link ListIpsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link IPList}
+   */
+  public ServiceCall<IPList> listIps(ListIpsOptions listIpsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(listIpsOptions,
+      "listIpsOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", listIpsOptions.instanceId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/ips", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "listIps");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    ResponseConverter<IPList> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<IPList>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Update a dedicated IP.
+   *
+   * Update the pool of a dedicated IP.
+   *
+   * @param updateIpOptions the {@link UpdateIpOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link IPResponse}
+   */
+  public ServiceCall<IPResponse> updateIp(UpdateIpOptions updateIpOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updateIpOptions,
+      "updateIpOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", updateIpOptions.instanceId());
+    pathParamsMap.put("ip", updateIpOptions.ip());
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/ips/{ip}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "updateIp");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    final JsonObject contentJson = new JsonObject();
+    contentJson.addProperty("pool_id", updateIpOptions.poolId());
+    builder.bodyJson(contentJson);
+    ResponseConverter<IPResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<IPResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Create an IP pool.
+   *
+   * Create an IP pool for the instance.
+   *
+   * @param createPoolOptions the {@link CreatePoolOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link PoolResponse}
+   */
+  public ServiceCall<PoolResponse> createPool(CreatePoolOptions createPoolOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(createPoolOptions,
+      "createPoolOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", createPoolOptions.instanceId());
+    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/pools", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "createPool");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    final JsonObject contentJson = new JsonObject();
+    contentJson.addProperty("name", createPoolOptions.name());
+    if (createPoolOptions.description() != null) {
+      contentJson.addProperty("description", createPoolOptions.description());
+    }
+    if (createPoolOptions.tags() != null) {
+      contentJson.add("tags", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createPoolOptions.tags()));
+    }
+    builder.bodyJson(contentJson);
+    ResponseConverter<PoolResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<PoolResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * List IP pools.
+   *
+   * List all IP pools of the instance.
+   *
+   * @param listPoolsOptions the {@link ListPoolsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link PoolList}
+   */
+  public ServiceCall<PoolList> listPools(ListPoolsOptions listPoolsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(listPoolsOptions,
+      "listPoolsOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", listPoolsOptions.instanceId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/pools", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "listPools");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    ResponseConverter<PoolList> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<PoolList>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Update an IP pool.
+   *
+   * Update an IP pool.
+   *
+   * @param updatePoolOptions the {@link UpdatePoolOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link PoolUpdateResponse}
+   */
+  public ServiceCall<PoolUpdateResponse> updatePool(UpdatePoolOptions updatePoolOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updatePoolOptions,
+      "updatePoolOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", updatePoolOptions.instanceId());
+    pathParamsMap.put("pool_id", updatePoolOptions.poolId());
+    RequestBuilder builder = RequestBuilder.put(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/pools/{pool_id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "updatePool");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    final JsonObject contentJson = new JsonObject();
+    if (updatePoolOptions.name() != null) {
+      contentJson.addProperty("name", updatePoolOptions.name());
+    }
+    if (updatePoolOptions.description() != null) {
+      contentJson.addProperty("description", updatePoolOptions.description());
+    }
+    if (updatePoolOptions.tags() != null) {
+      contentJson.add("tags", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(updatePoolOptions.tags()));
+    }
+    if (updatePoolOptions.ips() != null) {
+      contentJson.add("ips", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(updatePoolOptions.ips()));
+    }
+    builder.bodyJson(contentJson);
+    ResponseConverter<PoolUpdateResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<PoolUpdateResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Delete an IP pool.
+   *
+   * Delete an IP pool.
+   *
+   * @param deletePoolOptions the {@link DeletePoolOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a void result
+   */
+  public ServiceCall<Void> deletePool(DeletePoolOptions deletePoolOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(deletePoolOptions,
+      "deletePoolOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("instance_id", deletePoolOptions.instanceId());
+    pathParamsMap.put("pool_id", deletePoolOptions.poolId());
+    RequestBuilder builder = RequestBuilder.delete(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/v1/instances/{instance_id}/pools/{pool_id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("event_notifications", "v1", "deletePool");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    ResponseConverter<Void> responseConverter = ResponseConverterUtils.getVoid();
     return createServiceCall(builder.build(), responseConverter);
   }
 

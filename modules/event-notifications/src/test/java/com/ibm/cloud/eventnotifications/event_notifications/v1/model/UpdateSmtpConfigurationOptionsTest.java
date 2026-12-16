@@ -36,11 +36,13 @@ public class UpdateSmtpConfigurationOptionsTest {
       .id("testString")
       .name("testString")
       .description("testString")
+      .poolId("testString")
       .build();
     assertEquals(updateSmtpConfigurationOptionsModel.instanceId(), "testString");
     assertEquals(updateSmtpConfigurationOptionsModel.id(), "testString");
     assertEquals(updateSmtpConfigurationOptionsModel.name(), "testString");
     assertEquals(updateSmtpConfigurationOptionsModel.description(), "testString");
+    assertEquals(updateSmtpConfigurationOptionsModel.poolId(), "testString");
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

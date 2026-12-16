@@ -35,10 +35,12 @@ public class UpdateDomainOptionsTest {
       .instanceId("testString")
       .id("testString")
       .description("testString")
+      .poolId("testString")
       .build();
     assertEquals(updateDomainOptionsModel.instanceId(), "testString");
     assertEquals(updateDomainOptionsModel.id(), "testString");
     assertEquals(updateDomainOptionsModel.description(), "testString");
+    assertEquals(updateDomainOptionsModel.poolId(), "testString");
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

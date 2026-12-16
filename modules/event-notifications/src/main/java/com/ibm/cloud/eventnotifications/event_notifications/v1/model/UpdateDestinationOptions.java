@@ -44,6 +44,7 @@ public class UpdateDestinationOptions extends GenericModel {
   protected String icon128x128ContentType;
   protected InputStream icon128x1282x;
   protected String icon128x1282xContentType;
+  protected String poolId;
 
   /**
    * Builder.
@@ -69,6 +70,7 @@ public class UpdateDestinationOptions extends GenericModel {
     private String icon128x128ContentType;
     private InputStream icon128x1282x;
     private String icon128x1282xContentType;
+    private String poolId;
 
     /**
      * Instantiates a new Builder from an existing UpdateDestinationOptions instance.
@@ -96,6 +98,7 @@ public class UpdateDestinationOptions extends GenericModel {
       this.icon128x128ContentType = updateDestinationOptions.icon128x128ContentType;
       this.icon128x1282x = updateDestinationOptions.icon128x1282x;
       this.icon128x1282xContentType = updateDestinationOptions.icon128x1282xContentType;
+      this.poolId = updateDestinationOptions.poolId;
     }
 
     /**
@@ -345,6 +348,17 @@ public class UpdateDestinationOptions extends GenericModel {
     }
 
     /**
+     * Set the poolId.
+     *
+     * @param poolId the poolId
+     * @return the UpdateDestinationOptions builder
+     */
+    public Builder poolId(String poolId) {
+      this.poolId = poolId;
+      return this;
+    }
+
+    /**
      * Set the certificate.
      *
      * @param certificate the certificate
@@ -463,6 +477,7 @@ public class UpdateDestinationOptions extends GenericModel {
     icon128x128ContentType = builder.icon128x128ContentType;
     icon128x1282x = builder.icon128x1282x;
     icon128x1282xContentType = builder.icon128x1282xContentType;
+    poolId = builder.poolId;
   }
 
   /**
@@ -692,6 +707,17 @@ public class UpdateDestinationOptions extends GenericModel {
    */
   public String icon128x1282xContentType() {
     return icon128x1282xContentType;
+  }
+
+  /**
+   * Gets the poolId.
+   *
+   * ID of the IP pool to assign to the destination. Applicable to custom domain email destinations.
+   *
+   * @return the poolId
+   */
+  public String poolId() {
+    return poolId;
   }
 }
 

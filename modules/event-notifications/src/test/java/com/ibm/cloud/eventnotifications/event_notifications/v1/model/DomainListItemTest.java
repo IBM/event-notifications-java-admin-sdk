@@ -13,15 +13,14 @@
 
 package com.ibm.cloud.eventnotifications.event_notifications.v1.model;
 
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DomainListItem;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.utils.TestUtilities;
+import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
-
-import static org.testng.Assert.assertNull;
 import org.testng.annotations.Test;
-
-import com.ibm.cloud.eventnotifications.event_notifications.v1.utils.TestUtilities;
-import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
+import static org.testng.Assert.*;
 
 /**
  * Unit test class for the DomainListItem model.

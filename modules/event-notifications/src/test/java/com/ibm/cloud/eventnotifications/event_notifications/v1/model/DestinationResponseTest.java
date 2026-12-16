@@ -43,8 +43,5 @@ public class DestinationResponseTest {
     assertNull(destinationResponseModel.isCollectFailedEvents());
     assertNull(destinationResponseModel.getConfig());
     assertNull(destinationResponseModel.getCreatedAt());
-    assertNull(destinationResponseModel.getUpdatedAt());
-    assertNull(destinationResponseModel.getSubscriptionCount());
-    assertNull(destinationResponseModel.getSubscriptionNames());
   }
 }

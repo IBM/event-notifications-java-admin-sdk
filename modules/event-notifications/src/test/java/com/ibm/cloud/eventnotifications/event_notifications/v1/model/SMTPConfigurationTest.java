@@ -42,6 +42,7 @@ public class SMTPConfigurationTest {
     assertNull(smtpConfigurationModel.getDomain());
     assertNull(smtpConfigurationModel.getDomainId());
     assertNull(smtpConfigurationModel.getConfig());
+    assertNull(smtpConfigurationModel.getPoolId());
     assertNull(smtpConfigurationModel.getUpdatedAt());
   }
 }

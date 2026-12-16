@@ -91,6 +91,7 @@ public class UpdateDestinationOptionsTest {
       .icon128x128ContentType("testString")
       .icon128x1282x(TestUtilities.createMockStream("This is a mock file."))
       .icon128x1282xContentType("testString")
+      .poolId("testString")
       .build();
     assertEquals(updateDestinationOptionsModel.instanceId(), "testString");
     assertEquals(updateDestinationOptionsModel.id(), "testString");
@@ -112,6 +113,7 @@ public class UpdateDestinationOptionsTest {
     assertEquals(updateDestinationOptionsModel.icon128x128ContentType(), "testString");
     assertEquals(IOUtils.toString(updateDestinationOptionsModel.icon128x1282x()), IOUtils.toString(TestUtilities.createMockStream("This is a mock file.")));
     assertEquals(updateDestinationOptionsModel.icon128x1282xContentType(), "testString");
+    assertEquals(updateDestinationOptionsModel.poolId(), "testString");
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)
