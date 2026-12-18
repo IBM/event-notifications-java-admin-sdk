@@ -73,6 +73,10 @@ public class Destination extends GenericModel {
   @SerializedName("collect_failed_events")
   protected Boolean collectFailedEvents;
   protected DestinationConfig config;
+  @SerializedName("domain_id")
+  protected String domainId;
+  @SerializedName("pool_id")
+  protected String poolId;
   @SerializedName("created_at")
   protected Date createdAt;
   @SerializedName("updated_at")
@@ -149,6 +153,28 @@ public class Destination extends GenericModel {
    */
   public DestinationConfig getConfig() {
     return config;
+  }
+
+  /**
+   * Gets the domainId.
+   *
+   * Domain ID of the destination. Returned for custom domain email destinations.
+   *
+   * @return the domainId
+   */
+  public String getDomainId() {
+    return domainId;
+  }
+
+  /**
+   * Gets the poolId.
+   *
+   * ID of the IP pool assigned to the destination. Returned for custom domain email destinations.
+   *
+   * @return the poolId
+   */
+  public String getPoolId() {
+    return poolId;
   }
 
   /**

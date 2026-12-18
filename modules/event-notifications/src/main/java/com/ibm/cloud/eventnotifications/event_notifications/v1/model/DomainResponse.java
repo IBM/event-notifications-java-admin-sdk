@@ -33,6 +33,20 @@ public class DomainResponse extends GenericModel {
   protected DomainConfig spfConfig;
   @SerializedName("spf_verification")
   protected String spfVerification;
+  @SerializedName("cname_dkim_config")
+  protected DomainConfig cnameDkimConfig;
+  @SerializedName("cname_dkim_verification")
+  protected String cnameDkimVerification;
+  @SerializedName("cname_spf_config")
+  protected DomainConfig cnameSpfConfig;
+  @SerializedName("cname_spf_verification")
+  protected String cnameSpfVerification;
+  @SerializedName("return_path")
+  protected String returnPath;
+  @SerializedName("instance_id")
+  protected String instanceId;
+  @SerializedName("pool_id")
+  protected String poolId;
   @SerializedName("en_auth_verification")
   protected Boolean enAuthVerification;
   @SerializedName("created_at")
@@ -117,6 +131,83 @@ public class DomainResponse extends GenericModel {
    */
   public String getSpfVerification() {
     return spfVerification;
+  }
+
+  /**
+   * Gets the cnameDkimConfig.
+   *
+   * DNS TXT record configuration for domain verification.
+   *
+   * @return the cnameDkimConfig
+   */
+  public DomainConfig getCnameDkimConfig() {
+    return cnameDkimConfig;
+  }
+
+  /**
+   * Gets the cnameDkimVerification.
+   *
+   * CNAME DKIM verification status.
+   *
+   * @return the cnameDkimVerification
+   */
+  public String getCnameDkimVerification() {
+    return cnameDkimVerification;
+  }
+
+  /**
+   * Gets the cnameSpfConfig.
+   *
+   * DNS TXT record configuration for domain verification.
+   *
+   * @return the cnameSpfConfig
+   */
+  public DomainConfig getCnameSpfConfig() {
+    return cnameSpfConfig;
+  }
+
+  /**
+   * Gets the cnameSpfVerification.
+   *
+   * CNAME SPF verification status.
+   *
+   * @return the cnameSpfVerification
+   */
+  public String getCnameSpfVerification() {
+    return cnameSpfVerification;
+  }
+
+  /**
+   * Gets the returnPath.
+   *
+   * Return path of the Domain.
+   *
+   * @return the returnPath
+   */
+  public String getReturnPath() {
+    return returnPath;
+  }
+
+  /**
+   * Gets the instanceId.
+   *
+   * Unique identifier of the Event Notifications instance.
+   *
+   * @return the instanceId
+   */
+  public String getInstanceId() {
+    return instanceId;
+  }
+
+  /**
+   * Gets the poolId.
+   *
+   * ID of the IP pool assigned to the Domain.
+   *
+   * @return the poolId
+   */
+  public String getPoolId() {
+    return poolId;
   }
 
   /**

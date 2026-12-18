@@ -1,7 +1,7 @@
 [![Build Status](https://app.travis-ci.com/IBM/event-notifications-java-admin-sdk.svg?branch=main)](https://travis-ci.com/IBM/event-notifications-java-admin-sdk)
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
 
-# Java server SDK for IBM Cloud Event Notifications service Version 0.25.0
+# Java server SDK for IBM Cloud Event Notifications service Version 0.26.0
 
 Java client library to interact with various [IBM Cloud Event Notifications Service](https://cloud.ibm.com/apidocs?category=event-notifications).
 
@@ -27,7 +27,7 @@ The IBM Cloud Event Notifications Service Java SDK allows developers to programm
 
 | Service Name                                                                     | Artifact Coordinates                     |
 | -------------------------------------------------------------------------------- |------------------------------------------|
-| [Event Notifications Service](https://cloud.ibm.com/apidocs/event-notifications) | com.ibm.cloud:event-notifications:0.25.0 |
+| [Event Notifications Service](https://cloud.ibm.com/apidocs/event-notifications) | com.ibm.cloud:event-notifications:0.26.0 |
 
 ## Prerequisites
 
@@ -40,7 +40,7 @@ The IBM Cloud Event Notifications Service Java SDK allows developers to programm
 
 ## Installation
 
-The current version of this SDK is: 0.25.0
+The current version of this SDK is: 0.26.0
 
 Each service's artifact coordinates are listed in the table above.
 
@@ -57,14 +57,14 @@ To use the Event Notifications Java SDK, define a dependency that contains the a
 <dependency>
     <groupId>com.ibm.cloud</groupId>
     <artifactId>event-notifications</artifactId>
-    <version>0.25.0</version>
+    <version>0.26.0</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```gradle
-compile 'com.ibm.cloud:event-notifications:0.25.0'
+compile 'com.ibm.cloud:event-notifications:0.26.0'
 ```
 
 ## Using the SDK
@@ -177,6 +177,15 @@ SDK Methods to consume
   - [Delete SMTP User](#delete-smtp-user)
   - [Delete SMTP Configuration](#delete-smtp-user)
   - [Verify SMTP](#verify-smtp)
+- [Pools](#pools)
+  - [Create Pool](#create-pool)
+  - [List Pools](#list-pools)
+  - [Update Pool](#update-pool)
+  - [Delete Pool](#delete-pool)
+- [IPs](#ips)
+  - [Create IPs](#create-ips)
+  - [List IPs](#list-ips)
+  - [Update IP](#update-ip)
 - [Metrics](#Metrics)
   - [Get Metrics With Destination Type](#get-metrics)
   - [Get Metrics With SMTP Config ID](#get-metrics)
@@ -494,6 +503,7 @@ UpdateDestinationOptions updateDestinationOptions = new UpdateDestinationOptions
         .name(<name>)
         .description(<description>)
         .config(destinationConfigModel)
+        .poolId(<poolId>) // optional, associates a custom email destination with a dedicated IP pool
         .build();
 
 Response<Destination> response = eventNotificationsService.updateDestination(updateDestinationOptions).execute();
@@ -1377,6 +1387,7 @@ UpdateDomainOptions updateDomainOptions = new UpdateDomainOptions.Builder()
         .instanceId(<instanceId>)
         .id(<domainId>)
         .description(<updated-description>)
+        .poolId(<poolId>) // optional, associates the domain with a dedicated IP pool
         .build();
 
 Response<DomainResponse> response = eventNotificationsService.updateDomain(updateDomainOptions).execute();
@@ -1553,6 +1564,7 @@ UpdateSmtpConfigurationOptions updateSmtpConfigurationOptionsModel = new UpdateS
         .id(<smtpConfigID>)
         .name(<smtpName>)
         .description(<smtpDescription>)
+        .poolId(<poolId>) // optional, associates the SMTP configuration with a dedicated IP pool
         .build();
 
 Response<SMTPConfiguration> response = eventNotificationsService.updateSmtpConfiguration(updateSmtpConfigurationOptionsModel).execute();
@@ -1609,6 +1621,98 @@ UpdateVerifySmtpOptions updateVerifySmtpOptions = new UpdateVerifySmtpOptions.Bu
 
 Response<SMTPVerificationUpdateResponse> response = eventNotificationsService.updateVerifySmtp(updateVerifySmtpOptions).execute();
 SMTPVerificationUpdateResponse updateVerifySmtpResponse = response.getResult();
+```
+
+## Pools
+
+### Create Pool
+
+```java
+CreatePoolOptions createPoolOptions = new CreatePoolOptions.Builder()
+        .instanceId(<instanceId>)
+        .name(<pool-name>)
+        .description(<pool-description>)
+        .tags(new java.util.ArrayList<String>(java.util.Arrays.asList(<tag>)))
+        .build();
+
+Response<PoolResponse> response = eventNotificationsService.createPool(createPoolOptions).execute();
+PoolResponse poolResponse = response.getResult();
+```
+
+### List Pools
+
+```java
+ListPoolsOptions listPoolsOptions = new ListPoolsOptions.Builder()
+        .instanceId(<instanceId>)
+        .build();
+
+Response<PoolList> response = eventNotificationsService.listPools(listPoolsOptions).execute();
+PoolList poolList = response.getResult();
+```
+
+### Update Pool
+
+```java
+UpdatePoolOptions updatePoolOptions = new UpdatePoolOptions.Builder()
+        .instanceId(<instanceId>)
+        .poolId(<poolId>)
+        .description(<updated-description>)
+        .tags(new java.util.ArrayList<String>(java.util.Arrays.asList(<tag>)))
+        .ips(new java.util.ArrayList<String>(java.util.Arrays.asList(<dedicated-ip>)))
+        .build();
+
+Response<PoolUpdateResponse> response = eventNotificationsService.updatePool(updatePoolOptions).execute();
+PoolUpdateResponse poolUpdateResponse = response.getResult();
+```
+
+### Delete Pool
+
+```java
+DeletePoolOptions deletePoolOptions = new DeletePoolOptions.Builder()
+        .instanceId(<instanceId>)
+        .poolId(<poolId>)
+        .build();
+
+Response<Void> response = eventNotificationsService.deletePool(deletePoolOptions).execute();
+```
+
+## IPs
+
+### Create IPs
+
+```java
+CreateIpsOptions createIpsOptions = new CreateIpsOptions.Builder()
+        .instanceId(<instanceId>)
+        .count(<number-of-ips>)
+        .poolId(<poolId>)
+        .build();
+
+Response<IPList> response = eventNotificationsService.createIps(createIpsOptions).execute();
+IPList ipList = response.getResult();
+```
+
+### List IPs
+
+```java
+ListIpsOptions listIpsOptions = new ListIpsOptions.Builder()
+        .instanceId(<instanceId>)
+        .build();
+
+Response<IPList> response = eventNotificationsService.listIps(listIpsOptions).execute();
+IPList ipList = response.getResult();
+```
+
+### Update IP
+
+```java
+UpdateIpOptions updateIpOptions = new UpdateIpOptions.Builder()
+        .instanceId(<instanceId>)
+        .ip(<dedicated-ip>)
+        .poolId(<poolId>)
+        .build();
+
+Response<IPResponse> response = eventNotificationsService.updateIp(updateIpOptions).execute();
+IPResponse ipResponse = response.getResult();
 ```
 
 ## Metrics

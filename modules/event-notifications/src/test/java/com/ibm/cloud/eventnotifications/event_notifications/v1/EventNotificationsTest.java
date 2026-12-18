@@ -21,6 +21,8 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ChannelUpda
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateIntegrationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateIpsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreatePoolOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSmtpUserOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateSourcesOptions;
@@ -31,6 +33,7 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.CreateTopic
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DKIMAttributes;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteDomainOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeletePoolOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSmtpUserOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.DeleteSourceOptions;
@@ -95,6 +98,9 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetSubscrip
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetTemplateOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.GetTopicOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.Histrogram;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IPList;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IPListItem;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IPResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationCreateMetadata;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationCreateResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.IntegrationGetResponse;
@@ -105,6 +111,8 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.Integration
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListDestinationsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListDomainsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListIntegrationsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListIpsOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListPoolsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListPreDefinedTemplatesOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListSmtpConfigurationsOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.ListSmtpUsersOptions;
@@ -121,6 +129,9 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.MetricsRepo
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.NotificationCreate;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.NotificationResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PageHrefResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PoolList;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PoolResponse;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PoolUpdateResponse;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PreDefinedTemplatesPager;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PredefinedTemplate;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.PredefinedTemplateConfig;
@@ -232,6 +243,8 @@ import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateAttri
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateDestinationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateDomainOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateEmailSandboxDestinationOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateIpOptions;
+import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdatePoolOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSmtpConfigurationOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSmtpUserOptions;
 import com.ibm.cloud.eventnotifications.event_notifications.v1.model.UpdateSourceOptions;
@@ -1871,7 +1884,7 @@ public class EventNotificationsTest {
   @Test
   public void testCreateDestinationWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\", \"subscription_count\": 0, \"subscription_names\": [\"subscriptionNames\"]}";
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"created_at\": \"2019-01-01T12:00:00.000Z\"}";
     String createDestinationPath = "/v1/instances/testString/destinations";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -2091,7 +2104,7 @@ public class EventNotificationsTest {
   @Test
   public void testGetDestinationWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\", \"subscription_count\": 0, \"subscription_names\": [\"subscriptionNames\"]}";
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"domain_id\": \"domainId\", \"pool_id\": \"poolId\", \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\", \"subscription_count\": 0, \"subscription_names\": [\"subscriptionNames\"]}";
     String getDestinationPath = "/v1/instances/testString/destinations/testString";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -2143,7 +2156,7 @@ public class EventNotificationsTest {
   @Test
   public void testUpdateDestinationWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\", \"subscription_count\": 0, \"subscription_names\": [\"subscriptionNames\"]}";
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"domain_id\": \"domainId\", \"pool_id\": \"poolId\", \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\", \"subscription_count\": 0, \"subscription_names\": [\"subscriptionNames\"]}";
     String updateDestinationPath = "/v1/instances/testString/destinations/testString";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -2199,6 +2212,7 @@ public class EventNotificationsTest {
       .icon128x128ContentType("testString")
       .icon128x1282x(TestUtilities.createMockStream("This is a mock file."))
       .icon128x1282xContentType("testString")
+      .poolId("testString")
       .build();
 
     // Invoke updateDestination() with a valid options model and verify the result
@@ -2395,7 +2409,7 @@ public class EventNotificationsTest {
   @Test
   public void testUpdateEmailSandboxDestinationWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\", \"subscription_count\": 0, \"subscription_names\": [\"subscriptionNames\"]}";
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"type\": \"webhook\", \"collect_failed_events\": false, \"config\": {\"params\": {\"domain\": \"domain\", \"domain_id\": \"domainId\", \"dkim\": {\"public_key\": \"publicKey\", \"selector\": \"selector\", \"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}}, \"created_at\": \"2019-01-01T12:00:00.000Z\"}";
     String updateEmailSandboxDestinationPath = "/v1/instances/testString/destinations/testString/upgrade";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -3466,7 +3480,7 @@ public class EventNotificationsTest {
   @Test
   public void testListSmtpConfigurationsWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"total_count\": 10, \"offset\": 6, \"limit\": 5, \"smtp_configurations\": [{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"domain\": \"domain\", \"domain_id\": \"domainId\", \"config\": {\"dkim\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}, \"en_authorization\": {\"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}, \"updated_at\": \"2019-01-01T12:00:00.000Z\"}], \"first\": {\"href\": \"href\"}, \"previous\": {\"href\": \"href\"}, \"next\": {\"href\": \"href\"}}";
+    String mockResponseBody = "{\"total_count\": 10, \"offset\": 6, \"limit\": 5, \"smtp_configurations\": [{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"domain\": \"domain\", \"domain_id\": \"domainId\", \"config\": {\"dkim\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}, \"en_authorization\": {\"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}, \"pool_id\": \"poolId\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}], \"first\": {\"href\": \"href\"}, \"previous\": {\"href\": \"href\"}, \"next\": {\"href\": \"href\"}}";
     String listSmtpConfigurationsPath = "/v1/instances/testString/smtp/config";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -3523,8 +3537,8 @@ public class EventNotificationsTest {
   @Test
   public void testListSmtpConfigurationsWithPagerGetNext() throws Throwable {
     // Set up the two-page mock response.
-    String mockResponsePage1 = "{\"next\":{\"href\":\"https://myhost.com/somePath?offset=1\"},\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
-    String mockResponsePage2 = "{\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
+    String mockResponsePage1 = "{\"next\":{\"href\":\"https://myhost.com/somePath?offset=1\"},\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"pool_id\":\"poolId\",\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
+    String mockResponsePage2 = "{\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"pool_id\":\"poolId\",\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
       .setResponseCode(200)
@@ -3558,8 +3572,8 @@ public class EventNotificationsTest {
   @Test
   public void testListSmtpConfigurationsWithPagerGetAll() throws Throwable {
     // Set up the two-page mock response.
-    String mockResponsePage1 = "{\"next\":{\"href\":\"https://myhost.com/somePath?offset=1\"},\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
-    String mockResponsePage2 = "{\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
+    String mockResponsePage1 = "{\"next\":{\"href\":\"https://myhost.com/somePath?offset=1\"},\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"pool_id\":\"poolId\",\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
+    String mockResponsePage2 = "{\"total_count\":2,\"limit\":1,\"smtp_configurations\":[{\"id\":\"id\",\"name\":\"name\",\"description\":\"description\",\"domain\":\"domain\",\"domain_id\":\"domainId\",\"config\":{\"dkim\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"},\"en_authorization\":{\"verification\":\"verification\"},\"spf\":{\"txt_name\":\"txtName\",\"txt_value\":\"txtValue\",\"verification\":\"verification\"}},\"pool_id\":\"poolId\",\"updated_at\":\"2019-01-01T12:00:00.000Z\"}]}";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
       .setResponseCode(200)
@@ -3770,7 +3784,7 @@ public class EventNotificationsTest {
   @Test
   public void testGetSmtpConfigurationWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"domain\": \"domain\", \"domain_id\": \"domainId\", \"config\": {\"dkim\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}, \"en_authorization\": {\"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}, \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"domain\": \"domain\", \"domain_id\": \"domainId\", \"config\": {\"dkim\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}, \"en_authorization\": {\"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}, \"pool_id\": \"poolId\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
     String getSmtpConfigurationPath = "/v1/instances/testString/smtp/config/testString";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -3822,7 +3836,7 @@ public class EventNotificationsTest {
   @Test
   public void testUpdateSmtpConfigurationWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"domain\": \"domain\", \"domain_id\": \"domainId\", \"config\": {\"dkim\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}, \"en_authorization\": {\"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}, \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"domain\": \"domain\", \"domain_id\": \"domainId\", \"config\": {\"dkim\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}, \"en_authorization\": {\"verification\": \"verification\"}, \"spf\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\", \"verification\": \"verification\"}}, \"pool_id\": \"poolId\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
     String updateSmtpConfigurationPath = "/v1/instances/testString/smtp/config/testString";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -3835,6 +3849,7 @@ public class EventNotificationsTest {
       .id("testString")
       .name("testString")
       .description("testString")
+      .poolId("testString")
       .build();
 
     // Invoke updateSmtpConfiguration() with a valid options model and verify the result
@@ -4244,7 +4259,7 @@ public class EventNotificationsTest {
   @Test
   public void testCreateDomainWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"domain\": \"domain\", \"description\": \"description\", \"dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"dkim_verification\": \"dkimVerification\", \"spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"spf_verification\": \"spfVerification\", \"en_auth_verification\": true, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String mockResponseBody = "{\"id\": \"id\", \"domain\": \"domain\", \"description\": \"description\", \"dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"dkim_verification\": \"dkimVerification\", \"spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"spf_verification\": \"spfVerification\", \"cname_dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"cname_dkim_verification\": \"cnameDkimVerification\", \"cname_spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"cname_spf_verification\": \"cnameSpfVerification\", \"return_path\": \"returnPath\", \"instance_id\": \"instanceId\", \"pool_id\": \"poolId\", \"en_auth_verification\": true, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
     String createDomainPath = "/v1/instances/testString/domains";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -4354,7 +4369,7 @@ public class EventNotificationsTest {
   @Test
   public void testGetDomainWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"domain\": \"domain\", \"description\": \"description\", \"dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"dkim_verification\": \"dkimVerification\", \"spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"spf_verification\": \"spfVerification\", \"en_auth_verification\": true, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String mockResponseBody = "{\"id\": \"id\", \"domain\": \"domain\", \"description\": \"description\", \"dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"dkim_verification\": \"dkimVerification\", \"spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"spf_verification\": \"spfVerification\", \"cname_dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"cname_dkim_verification\": \"cnameDkimVerification\", \"cname_spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"cname_spf_verification\": \"cnameSpfVerification\", \"return_path\": \"returnPath\", \"instance_id\": \"instanceId\", \"pool_id\": \"poolId\", \"en_auth_verification\": true, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
     String getDomainPath = "/v1/instances/testString/domains/testString";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -4457,7 +4472,7 @@ public class EventNotificationsTest {
   @Test
   public void testUpdateDomainWOptions() throws Throwable {
     // Register a mock response
-    String mockResponseBody = "{\"id\": \"id\", \"domain\": \"domain\", \"description\": \"description\", \"dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"dkim_verification\": \"dkimVerification\", \"spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"spf_verification\": \"spfVerification\", \"en_auth_verification\": true, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String mockResponseBody = "{\"id\": \"id\", \"domain\": \"domain\", \"description\": \"description\", \"dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"dkim_verification\": \"dkimVerification\", \"spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"spf_verification\": \"spfVerification\", \"cname_dkim_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"cname_dkim_verification\": \"cnameDkimVerification\", \"cname_spf_config\": {\"txt_name\": \"txtName\", \"txt_value\": \"txtValue\"}, \"cname_spf_verification\": \"cnameSpfVerification\", \"return_path\": \"returnPath\", \"instance_id\": \"instanceId\", \"pool_id\": \"poolId\", \"en_auth_verification\": true, \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
     String updateDomainPath = "/v1/instances/testString/domains/testString";
     server.enqueue(new MockResponse()
       .setHeader("Content-type", "application/json")
@@ -4469,6 +4484,7 @@ public class EventNotificationsTest {
       .instanceId("testString")
       .id("testString")
       .description("testString")
+      .poolId("testString")
       .build();
 
     // Invoke updateDomain() with a valid options model and verify the result
@@ -4556,6 +4572,375 @@ public class EventNotificationsTest {
   public void testVerifyDomainNoOptions() throws Throwable {
     server.enqueue(new MockResponse());
     eventNotificationsService.verifyDomain(null).execute();
+  }
+
+  // Test the createIps operation with a valid options model parameter
+  @Test
+  public void testCreateIpsWOptions() throws Throwable {
+    // Register a mock response
+    String mockResponseBody = "{\"total_count\": 10, \"offset\": 6, \"limit\": 5, \"ips\": [{\"ip\": \"ip\", \"region\": \"region\", \"pool_id\": \"poolId\", \"pool_name\": \"poolName\", \"destinations\": [\"destinations\"], \"created_at\": \"2019-01-01T12:00:00.000Z\"}]}";
+    String createIpsPath = "/v1/instances/testString/ips";
+    server.enqueue(new MockResponse()
+      .setHeader("Content-type", "application/json")
+      .setResponseCode(201)
+      .setBody(mockResponseBody));
+
+    // Construct an instance of the CreateIpsOptions model
+    CreateIpsOptions createIpsOptionsModel = new CreateIpsOptions.Builder()
+      .instanceId("testString")
+      .count(Long.valueOf("1"))
+      .poolId("testString")
+      .build();
+
+    // Invoke createIps() with a valid options model and verify the result
+    Response<IPList> response = eventNotificationsService.createIps(createIpsOptionsModel).execute();
+    assertNotNull(response);
+    IPList responseObj = response.getResult();
+    assertNotNull(responseObj);
+
+    // Verify the contents of the request sent to the mock server
+    RecordedRequest request = server.takeRequest();
+    assertNotNull(request);
+    assertEquals(request.getMethod(), "POST");
+    // Verify request path
+    String parsedPath = TestUtilities.parseReqPath(request);
+    assertEquals(parsedPath, createIpsPath);
+    // Verify that there is no query string
+    Map<String, String> query = TestUtilities.parseQueryString(request);
+    assertNull(query);
+  }
+
+  // Test the createIps operation with and without retries enabled
+  @Test
+  public void testCreateIpsWRetries() throws Throwable {
+    eventNotificationsService.enableRetries(4, 30);
+    testCreateIpsWOptions();
+
+    eventNotificationsService.disableRetries();
+    testCreateIpsWOptions();
+  }
+
+  // Test the createIps operation with a null options model (negative test)
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testCreateIpsNoOptions() throws Throwable {
+    server.enqueue(new MockResponse());
+    eventNotificationsService.createIps(null).execute();
+  }
+
+  // Test the listIps operation with a valid options model parameter
+  @Test
+  public void testListIpsWOptions() throws Throwable {
+    // Register a mock response
+    String mockResponseBody = "{\"total_count\": 10, \"offset\": 6, \"limit\": 5, \"ips\": [{\"ip\": \"ip\", \"region\": \"region\", \"pool_id\": \"poolId\", \"pool_name\": \"poolName\", \"destinations\": [\"destinations\"], \"created_at\": \"2019-01-01T12:00:00.000Z\"}]}";
+    String listIpsPath = "/v1/instances/testString/ips";
+    server.enqueue(new MockResponse()
+      .setHeader("Content-type", "application/json")
+      .setResponseCode(200)
+      .setBody(mockResponseBody));
+
+    // Construct an instance of the ListIpsOptions model
+    ListIpsOptions listIpsOptionsModel = new ListIpsOptions.Builder()
+      .instanceId("testString")
+      .build();
+
+    // Invoke listIps() with a valid options model and verify the result
+    Response<IPList> response = eventNotificationsService.listIps(listIpsOptionsModel).execute();
+    assertNotNull(response);
+    IPList responseObj = response.getResult();
+    assertNotNull(responseObj);
+
+    // Verify the contents of the request sent to the mock server
+    RecordedRequest request = server.takeRequest();
+    assertNotNull(request);
+    assertEquals(request.getMethod(), "GET");
+    // Verify request path
+    String parsedPath = TestUtilities.parseReqPath(request);
+    assertEquals(parsedPath, listIpsPath);
+    // Verify that there is no query string
+    Map<String, String> query = TestUtilities.parseQueryString(request);
+    assertNull(query);
+  }
+
+  // Test the listIps operation with and without retries enabled
+  @Test
+  public void testListIpsWRetries() throws Throwable {
+    eventNotificationsService.enableRetries(4, 30);
+    testListIpsWOptions();
+
+    eventNotificationsService.disableRetries();
+    testListIpsWOptions();
+  }
+
+  // Test the listIps operation with a null options model (negative test)
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testListIpsNoOptions() throws Throwable {
+    server.enqueue(new MockResponse());
+    eventNotificationsService.listIps(null).execute();
+  }
+
+  // Test the updateIp operation with a valid options model parameter
+  @Test
+  public void testUpdateIpWOptions() throws Throwable {
+    // Register a mock response
+    String mockResponseBody = "{\"ip\": \"ip\", \"region\": \"region\", \"pool_id\": \"poolId\", \"pool_name\": \"poolName\", \"destinations\": [\"destinations\"], \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String updateIpPath = "/v1/instances/testString/ips/testString";
+    server.enqueue(new MockResponse()
+      .setHeader("Content-type", "application/json")
+      .setResponseCode(200)
+      .setBody(mockResponseBody));
+
+    // Construct an instance of the UpdateIpOptions model
+    UpdateIpOptions updateIpOptionsModel = new UpdateIpOptions.Builder()
+      .instanceId("testString")
+      .ip("testString")
+      .poolId("testString")
+      .build();
+
+    // Invoke updateIp() with a valid options model and verify the result
+    Response<IPResponse> response = eventNotificationsService.updateIp(updateIpOptionsModel).execute();
+    assertNotNull(response);
+    IPResponse responseObj = response.getResult();
+    assertNotNull(responseObj);
+
+    // Verify the contents of the request sent to the mock server
+    RecordedRequest request = server.takeRequest();
+    assertNotNull(request);
+    assertEquals(request.getMethod(), "PATCH");
+    // Verify request path
+    String parsedPath = TestUtilities.parseReqPath(request);
+    assertEquals(parsedPath, updateIpPath);
+    // Verify that there is no query string
+    Map<String, String> query = TestUtilities.parseQueryString(request);
+    assertNull(query);
+  }
+
+  // Test the updateIp operation with and without retries enabled
+  @Test
+  public void testUpdateIpWRetries() throws Throwable {
+    eventNotificationsService.enableRetries(4, 30);
+    testUpdateIpWOptions();
+
+    eventNotificationsService.disableRetries();
+    testUpdateIpWOptions();
+  }
+
+  // Test the updateIp operation with a null options model (negative test)
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testUpdateIpNoOptions() throws Throwable {
+    server.enqueue(new MockResponse());
+    eventNotificationsService.updateIp(null).execute();
+  }
+
+  // Test the createPool operation with a valid options model parameter
+  @Test
+  public void testCreatePoolWOptions() throws Throwable {
+    // Register a mock response
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"destinations\": [\"destinations\"], \"ips\": [\"ips\"], \"tags\": [\"tags\"], \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String createPoolPath = "/v1/instances/testString/pools";
+    server.enqueue(new MockResponse()
+      .setHeader("Content-type", "application/json")
+      .setResponseCode(201)
+      .setBody(mockResponseBody));
+
+    // Construct an instance of the CreatePoolOptions model
+    CreatePoolOptions createPoolOptionsModel = new CreatePoolOptions.Builder()
+      .instanceId("testString")
+      .name("testString")
+      .description("testString")
+      .tags(java.util.Arrays.asList("testString"))
+      .build();
+
+    // Invoke createPool() with a valid options model and verify the result
+    Response<PoolResponse> response = eventNotificationsService.createPool(createPoolOptionsModel).execute();
+    assertNotNull(response);
+    PoolResponse responseObj = response.getResult();
+    assertNotNull(responseObj);
+
+    // Verify the contents of the request sent to the mock server
+    RecordedRequest request = server.takeRequest();
+    assertNotNull(request);
+    assertEquals(request.getMethod(), "POST");
+    // Verify request path
+    String parsedPath = TestUtilities.parseReqPath(request);
+    assertEquals(parsedPath, createPoolPath);
+    // Verify that there is no query string
+    Map<String, String> query = TestUtilities.parseQueryString(request);
+    assertNull(query);
+  }
+
+  // Test the createPool operation with and without retries enabled
+  @Test
+  public void testCreatePoolWRetries() throws Throwable {
+    eventNotificationsService.enableRetries(4, 30);
+    testCreatePoolWOptions();
+
+    eventNotificationsService.disableRetries();
+    testCreatePoolWOptions();
+  }
+
+  // Test the createPool operation with a null options model (negative test)
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testCreatePoolNoOptions() throws Throwable {
+    server.enqueue(new MockResponse());
+    eventNotificationsService.createPool(null).execute();
+  }
+
+  // Test the listPools operation with a valid options model parameter
+  @Test
+  public void testListPoolsWOptions() throws Throwable {
+    // Register a mock response
+    String mockResponseBody = "{\"total_count\": 10, \"offset\": 6, \"limit\": 5, \"pools\": [{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"destinations\": [\"destinations\"], \"ips\": [\"ips\"], \"tags\": [\"tags\"], \"created_at\": \"2019-01-01T12:00:00.000Z\", \"updated_at\": \"2019-01-01T12:00:00.000Z\"}]}";
+    String listPoolsPath = "/v1/instances/testString/pools";
+    server.enqueue(new MockResponse()
+      .setHeader("Content-type", "application/json")
+      .setResponseCode(200)
+      .setBody(mockResponseBody));
+
+    // Construct an instance of the ListPoolsOptions model
+    ListPoolsOptions listPoolsOptionsModel = new ListPoolsOptions.Builder()
+      .instanceId("testString")
+      .build();
+
+    // Invoke listPools() with a valid options model and verify the result
+    Response<PoolList> response = eventNotificationsService.listPools(listPoolsOptionsModel).execute();
+    assertNotNull(response);
+    PoolList responseObj = response.getResult();
+    assertNotNull(responseObj);
+
+    // Verify the contents of the request sent to the mock server
+    RecordedRequest request = server.takeRequest();
+    assertNotNull(request);
+    assertEquals(request.getMethod(), "GET");
+    // Verify request path
+    String parsedPath = TestUtilities.parseReqPath(request);
+    assertEquals(parsedPath, listPoolsPath);
+    // Verify that there is no query string
+    Map<String, String> query = TestUtilities.parseQueryString(request);
+    assertNull(query);
+  }
+
+  // Test the listPools operation with and without retries enabled
+  @Test
+  public void testListPoolsWRetries() throws Throwable {
+    eventNotificationsService.enableRetries(4, 30);
+    testListPoolsWOptions();
+
+    eventNotificationsService.disableRetries();
+    testListPoolsWOptions();
+  }
+
+  // Test the listPools operation with a null options model (negative test)
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testListPoolsNoOptions() throws Throwable {
+    server.enqueue(new MockResponse());
+    eventNotificationsService.listPools(null).execute();
+  }
+
+  // Test the updatePool operation with a valid options model parameter
+  @Test
+  public void testUpdatePoolWOptions() throws Throwable {
+    // Register a mock response
+    String mockResponseBody = "{\"id\": \"id\", \"name\": \"name\", \"description\": \"description\", \"destinations\": [\"destinations\"], \"ips\": [\"ips\"], \"tags\": [\"tags\"], \"updated_at\": \"2019-01-01T12:00:00.000Z\"}";
+    String updatePoolPath = "/v1/instances/testString/pools/testString";
+    server.enqueue(new MockResponse()
+      .setHeader("Content-type", "application/json")
+      .setResponseCode(200)
+      .setBody(mockResponseBody));
+
+    // Construct an instance of the UpdatePoolOptions model
+    UpdatePoolOptions updatePoolOptionsModel = new UpdatePoolOptions.Builder()
+      .instanceId("testString")
+      .poolId("testString")
+      .name("testString")
+      .description("testString")
+      .tags(java.util.Arrays.asList("testString"))
+      .ips(java.util.Arrays.asList("testString"))
+      .build();
+
+    // Invoke updatePool() with a valid options model and verify the result
+    Response<PoolUpdateResponse> response = eventNotificationsService.updatePool(updatePoolOptionsModel).execute();
+    assertNotNull(response);
+    PoolUpdateResponse responseObj = response.getResult();
+    assertNotNull(responseObj);
+
+    // Verify the contents of the request sent to the mock server
+    RecordedRequest request = server.takeRequest();
+    assertNotNull(request);
+    assertEquals(request.getMethod(), "PUT");
+    // Verify request path
+    String parsedPath = TestUtilities.parseReqPath(request);
+    assertEquals(parsedPath, updatePoolPath);
+    // Verify that there is no query string
+    Map<String, String> query = TestUtilities.parseQueryString(request);
+    assertNull(query);
+  }
+
+  // Test the updatePool operation with and without retries enabled
+  @Test
+  public void testUpdatePoolWRetries() throws Throwable {
+    eventNotificationsService.enableRetries(4, 30);
+    testUpdatePoolWOptions();
+
+    eventNotificationsService.disableRetries();
+    testUpdatePoolWOptions();
+  }
+
+  // Test the updatePool operation with a null options model (negative test)
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testUpdatePoolNoOptions() throws Throwable {
+    server.enqueue(new MockResponse());
+    eventNotificationsService.updatePool(null).execute();
+  }
+
+  // Test the deletePool operation with a valid options model parameter
+  @Test
+  public void testDeletePoolWOptions() throws Throwable {
+    // Register a mock response
+    String mockResponseBody = "";
+    String deletePoolPath = "/v1/instances/testString/pools/testString";
+    server.enqueue(new MockResponse()
+      .setResponseCode(204)
+      .setBody(mockResponseBody));
+
+    // Construct an instance of the DeletePoolOptions model
+    DeletePoolOptions deletePoolOptionsModel = new DeletePoolOptions.Builder()
+      .instanceId("testString")
+      .poolId("testString")
+      .build();
+
+    // Invoke deletePool() with a valid options model and verify the result
+    Response<Void> response = eventNotificationsService.deletePool(deletePoolOptionsModel).execute();
+    assertNotNull(response);
+    Void responseObj = response.getResult();
+    assertNull(responseObj);
+
+    // Verify the contents of the request sent to the mock server
+    RecordedRequest request = server.takeRequest();
+    assertNotNull(request);
+    assertEquals(request.getMethod(), "DELETE");
+    // Verify request path
+    String parsedPath = TestUtilities.parseReqPath(request);
+    assertEquals(parsedPath, deletePoolPath);
+    // Verify that there is no query string
+    Map<String, String> query = TestUtilities.parseQueryString(request);
+    assertNull(query);
+  }
+
+  // Test the deletePool operation with and without retries enabled
+  @Test
+  public void testDeletePoolWRetries() throws Throwable {
+    eventNotificationsService.enableRetries(4, 30);
+    testDeletePoolWOptions();
+
+    eventNotificationsService.disableRetries();
+    testDeletePoolWOptions();
+  }
+
+  // Test the deletePool operation with a null options model (negative test)
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testDeletePoolNoOptions() throws Throwable {
+    server.enqueue(new MockResponse());
+    eventNotificationsService.deletePool(null).execute();
   }
 
   // Perform setup needed before each test method

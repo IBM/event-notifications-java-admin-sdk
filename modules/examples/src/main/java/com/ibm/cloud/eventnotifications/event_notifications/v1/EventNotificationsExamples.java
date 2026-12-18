@@ -139,6 +139,10 @@ public class EventNotificationsExamples {
   public static String appConfigCRN  = "";
   public static String appConfigTemplateBody = "";
   public static String appConfigTemplateID = "";
+  public static String poolId = "";
+  public static String dedicatedIp = "";
+  public static String destinationIdDomainId = "";
+  public static String smtpConfigIdDomainId = "";
 
   static String getConfigFilename() {
     return "./event_notifications_v1.env";
@@ -2811,6 +2815,30 @@ public class EventNotificationsExamples {
     }
 
     try {
+      System.out.println("createPool() result:");
+      // begin-create_pool
+      List<String> poolTags = new ArrayList<>();
+      poolTags.add("java-sdk");
+      poolTags.add("example");
+
+      CreatePoolOptions createPoolOptions = new CreatePoolOptions.Builder()
+              .instanceId(instanceId)
+              .name("java-sdk-example-pool")
+              .description("Pool description for example")
+              .tags(poolTags)
+              .build();
+
+      Response<PoolResponse> response = eventNotificationsService.createPool(createPoolOptions).execute();
+      PoolResponse poolResponse = response.getResult();
+      poolId = poolResponse.getId();
+      System.out.println(poolResponse);
+      // end-create_pool
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
       System.out.println("createDomain() result:");
       // begin-create_domain
       CreateDomainOptions createDomainOptions = new CreateDomainOptions.Builder()
@@ -2871,12 +2899,60 @@ public class EventNotificationsExamples {
               .instanceId(instanceId)
               .id(domainId)
               .description("Updated domain description")
+              .poolId(poolId)
               .build();
 
       Response<DomainResponse> response = eventNotificationsService.updateDomain(updateDomainOptions).execute();
       DomainResponse domainResponse = response.getResult();
       System.out.println(domainResponse);
       // end-update_domain
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("createDestination() with domainId result:");
+      // begin-create_destination_domain_id
+      DestinationConfigOneOfCustomDomainEmailDestinationConfig destinationDomainIdConfigParamsModel = new DestinationConfigOneOfCustomDomainEmailDestinationConfig.Builder()
+              .domainId(domainId)
+              .build();
+
+      DestinationConfig destinationDomainIdConfigModel = new DestinationConfig.Builder()
+              .params(destinationDomainIdConfigParamsModel)
+              .build();
+
+      CreateDestinationOptions createCustomEmailWithDomainIdOptions = new CreateDestinationOptions.Builder()
+              .instanceId(instanceId)
+              .name("Custom Email with Domain ID")
+              .type("smtp_custom")
+              .description("Custom Email Destination with Domain ID")
+              .config(destinationDomainIdConfigModel)
+              .build();
+
+      Response<DestinationResponse> response = eventNotificationsService.createDestination(createCustomEmailWithDomainIdOptions).execute();
+      DestinationResponse destinationDomainIdResponse = response.getResult();
+      destinationIdDomainId = destinationDomainIdResponse.getId();
+      System.out.println(destinationDomainIdResponse);
+      // end-create_destination_domain_id
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("updateDestination() with poolId result:");
+      // begin-update_destination_pool_id
+      UpdateDestinationOptions updateDestinationPoolOptions = new UpdateDestinationOptions.Builder()
+              .instanceId(instanceId)
+              .id(destinationIdDomainId)
+              .poolId(poolId)
+              .build();
+
+      Response<Destination> response = eventNotificationsService.updateDestination(updateDestinationPoolOptions).execute();
+      Destination destinationResult = response.getResult();
+      System.out.println(destinationResult);
+      // end-update_destination_pool_id
     } catch (ServiceResponseException e) {
       logger.error(String.format("Service returned status code %s: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
@@ -3104,6 +3180,44 @@ public class EventNotificationsExamples {
     }
 
     try {
+      System.out.println("createSmtpConfiguration() with domainId result:");
+      // begin-create_smtp_configuration_domain_id
+      CreateSmtpConfigurationOptions createSMTPConfigurationDomainIdOptions = new CreateSmtpConfigurationOptions.Builder()
+              .instanceId(instanceId)
+              .domainId(domainId)
+              .name("SMTP Configuration With Domain ID")
+              .description("description for SMTP Configuration with Domain ID")
+              .build();
+
+      Response<SMTPCreateResponse> response = eventNotificationsService.createSmtpConfiguration(createSMTPConfigurationDomainIdOptions).execute();
+      SMTPCreateResponse smtpCreateResponse = response.getResult();
+      smtpConfigIdDomainId = smtpCreateResponse.getId();
+      System.out.println(smtpCreateResponse);
+      // end-create_smtp_configuration_domain_id
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("updateSmtpConfiguration() with poolId result:");
+      // begin-update_smtp_configuration_pool_id
+      UpdateSmtpConfigurationOptions updateSmtpConfigurationPoolOptions = new UpdateSmtpConfigurationOptions.Builder()
+              .instanceId(instanceId)
+              .id(smtpConfigIdDomainId)
+              .poolId(poolId)
+              .build();
+
+      Response<SMTPConfiguration> response = eventNotificationsService.updateSmtpConfiguration(updateSmtpConfigurationPoolOptions).execute();
+      SMTPConfiguration smtpConfiguration = response.getResult();
+      System.out.println(smtpConfiguration);
+      // end-update_smtp_configuration_pool_id
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
       // begin-update_smtp_user
       String description = "description for SMTP user update";
 
@@ -3230,6 +3344,14 @@ public class EventNotificationsExamples {
       Response<Void> response = eventNotificationsService.deleteSmtpConfiguration(deleteSmtpConfigurationOptionsModel).execute();
       System.out.println(response);
       // end-delete_smtp_configuration
+
+      DeleteSmtpConfigurationOptions deleteSmtpConfigurationDomainIdOptions = new DeleteSmtpConfigurationOptions.Builder()
+              .instanceId(instanceId)
+              .id(smtpConfigIdDomainId)
+              .build();
+
+      response = eventNotificationsService.deleteSmtpConfiguration(deleteSmtpConfigurationDomainIdOptions).execute();
+      System.out.println(response);
     } catch (ServiceResponseException e) {
       logger.error(String.format("Service returned status code %s: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
@@ -3321,6 +3443,7 @@ public class EventNotificationsExamples {
       destinations.add(destinationId20);
       destinations.add(destinationId22);
       destinations.add(destinationId23);
+      destinations.add(destinationIdDomainId);
       for (String destination : destinations) {
         deleteDestinationOptions = new DeleteDestinationOptions.Builder()
                 .instanceId(instanceId)
@@ -3496,5 +3619,118 @@ public class EventNotificationsExamples {
       logger.error(String.format("Service returned status code %s: %s%nError details: %s",
               e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
+
+    try {
+      System.out.println("createIps() result:");
+      // begin-create_ips
+      CreateIpsOptions createIpsOptions = new CreateIpsOptions.Builder()
+              .instanceId(instanceId)
+              .count(1)
+              .poolId(poolId)
+              .build();
+
+      Response<IPList> response = eventNotificationsService.createIps(createIpsOptions).execute();
+      IPList ipList = response.getResult();
+      dedicatedIp = ipList.getIps().get(0).getIp();
+      System.out.println(ipList);
+      // end-create_ips
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("listIps() result:");
+      // begin-list_ips
+      ListIpsOptions listIpsOptions = new ListIpsOptions.Builder()
+              .instanceId(instanceId)
+              .build();
+
+      Response<IPList> response = eventNotificationsService.listIps(listIpsOptions).execute();
+      IPList ipList = response.getResult();
+      System.out.println(ipList);
+      // end-list_ips
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("updateIp() result:");
+      // begin-update_ip
+      UpdateIpOptions updateIpOptions = new UpdateIpOptions.Builder()
+              .instanceId(instanceId)
+              .ip(dedicatedIp)
+              .poolId(poolId)
+              .build();
+
+      Response<IPResponse> response = eventNotificationsService.updateIp(updateIpOptions).execute();
+      IPResponse ipResponse = response.getResult();
+      System.out.println(ipResponse);
+      // end-update_ip
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("listPools() result:");
+      // begin-list_pools
+      ListPoolsOptions listPoolsOptions = new ListPoolsOptions.Builder()
+              .instanceId(instanceId)
+              .build();
+
+      Response<PoolList> response = eventNotificationsService.listPools(listPoolsOptions).execute();
+      PoolList poolList = response.getResult();
+      System.out.println(poolList);
+      // end-list_pools
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("updatePool() result:");
+      // begin-update_pool
+      List<String> poolIps = new ArrayList<>();
+      poolIps.add(dedicatedIp);
+
+      List<String> updatedPoolTags = new ArrayList<>();
+      updatedPoolTags.add("java-sdk");
+      updatedPoolTags.add("updated");
+
+      UpdatePoolOptions updatePoolOptions = new UpdatePoolOptions.Builder()
+              .instanceId(instanceId)
+              .poolId(poolId)
+              .description("Updated pool description for example")
+              .tags(updatedPoolTags)
+              .ips(poolIps)
+              .build();
+
+      Response<PoolUpdateResponse> response = eventNotificationsService.updatePool(updatePoolOptions).execute();
+      PoolUpdateResponse poolUpdateResponse = response.getResult();
+      System.out.println(poolUpdateResponse);
+      // end-update_pool
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("deletePool() result:");
+      // begin-delete_pool
+      DeletePoolOptions deletePoolOptions = new DeletePoolOptions.Builder()
+              .instanceId(instanceId)
+              .poolId(poolId)
+              .build();
+
+      Response<Void> response = eventNotificationsService.deletePool(deletePoolOptions).execute();
+      // end-delete_pool
+      System.out.printf("deletePool() response status code: %d%n", response.getStatusCode());
+    } catch (ServiceResponseException e) {
+      logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
   }
 }

@@ -22,6 +22,7 @@ public class UpdateDomainOptions extends GenericModel {
   protected String instanceId;
   protected String id;
   protected String description;
+  protected String poolId;
 
   /**
    * Builder.
@@ -30,6 +31,7 @@ public class UpdateDomainOptions extends GenericModel {
     private String instanceId;
     private String id;
     private String description;
+    private String poolId;
 
     /**
      * Instantiates a new Builder from an existing UpdateDomainOptions instance.
@@ -40,6 +42,7 @@ public class UpdateDomainOptions extends GenericModel {
       this.instanceId = updateDomainOptions.instanceId;
       this.id = updateDomainOptions.id;
       this.description = updateDomainOptions.description;
+      this.poolId = updateDomainOptions.poolId;
     }
 
     /**
@@ -53,12 +56,10 @@ public class UpdateDomainOptions extends GenericModel {
      *
      * @param instanceId the instanceId
      * @param id the id
-     * @param description the description
      */
-    public Builder(String instanceId, String id, String description) {
+    public Builder(String instanceId, String id) {
       this.instanceId = instanceId;
       this.id = id;
-      this.description = description;
     }
 
     /**
@@ -102,6 +103,17 @@ public class UpdateDomainOptions extends GenericModel {
       this.description = description;
       return this;
     }
+
+    /**
+     * Set the poolId.
+     *
+     * @param poolId the poolId
+     * @return the UpdateDomainOptions builder
+     */
+    public Builder poolId(String poolId) {
+      this.poolId = poolId;
+      return this;
+    }
   }
 
   protected UpdateDomainOptions() { }
@@ -111,11 +123,10 @@ public class UpdateDomainOptions extends GenericModel {
       "instanceId cannot be empty");
     com.ibm.cloud.sdk.core.util.Validator.notEmpty(builder.id,
       "id cannot be empty");
-    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.description,
-      "description cannot be null");
     instanceId = builder.instanceId;
     id = builder.id;
     description = builder.description;
+    poolId = builder.poolId;
   }
 
   /**
@@ -158,6 +169,17 @@ public class UpdateDomainOptions extends GenericModel {
    */
   public String description() {
     return description;
+  }
+
+  /**
+   * Gets the poolId.
+   *
+   * ID of the IP pool to assign to the Domain.
+   *
+   * @return the poolId
+   */
+  public String poolId() {
+    return poolId;
   }
 }
 

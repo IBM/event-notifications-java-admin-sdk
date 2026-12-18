@@ -40,6 +40,13 @@ public class DomainResponseTest {
     assertNull(domainResponseModel.getDkimVerification());
     assertNull(domainResponseModel.getSpfConfig());
     assertNull(domainResponseModel.getSpfVerification());
+    assertNull(domainResponseModel.getCnameDkimConfig());
+    assertNull(domainResponseModel.getCnameDkimVerification());
+    assertNull(domainResponseModel.getCnameSpfConfig());
+    assertNull(domainResponseModel.getCnameSpfVerification());
+    assertNull(domainResponseModel.getReturnPath());
+    assertNull(domainResponseModel.getInstanceId());
+    assertNull(domainResponseModel.getPoolId());
     assertNull(domainResponseModel.isEnAuthVerification());
     assertNull(domainResponseModel.getCreatedAt());
     assertNull(domainResponseModel.getUpdatedAt());

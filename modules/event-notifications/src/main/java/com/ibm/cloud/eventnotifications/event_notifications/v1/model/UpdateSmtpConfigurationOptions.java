@@ -23,6 +23,7 @@ public class UpdateSmtpConfigurationOptions extends GenericModel {
   protected String id;
   protected String name;
   protected String description;
+  protected String poolId;
 
   /**
    * Builder.
@@ -32,6 +33,7 @@ public class UpdateSmtpConfigurationOptions extends GenericModel {
     private String id;
     private String name;
     private String description;
+    private String poolId;
 
     /**
      * Instantiates a new Builder from an existing UpdateSmtpConfigurationOptions instance.
@@ -43,6 +45,7 @@ public class UpdateSmtpConfigurationOptions extends GenericModel {
       this.id = updateSmtpConfigurationOptions.id;
       this.name = updateSmtpConfigurationOptions.name;
       this.description = updateSmtpConfigurationOptions.description;
+      this.poolId = updateSmtpConfigurationOptions.poolId;
     }
 
     /**
@@ -114,6 +117,17 @@ public class UpdateSmtpConfigurationOptions extends GenericModel {
       this.description = description;
       return this;
     }
+
+    /**
+     * Set the poolId.
+     *
+     * @param poolId the poolId
+     * @return the UpdateSmtpConfigurationOptions builder
+     */
+    public Builder poolId(String poolId) {
+      this.poolId = poolId;
+      return this;
+    }
   }
 
   protected UpdateSmtpConfigurationOptions() { }
@@ -127,6 +141,7 @@ public class UpdateSmtpConfigurationOptions extends GenericModel {
     id = builder.id;
     name = builder.name;
     description = builder.description;
+    poolId = builder.poolId;
   }
 
   /**
@@ -180,6 +195,17 @@ public class UpdateSmtpConfigurationOptions extends GenericModel {
    */
   public String description() {
     return description;
+  }
+
+  /**
+   * Gets the poolId.
+   *
+   * ID of the IP pool to assign to the SMTP configuration.
+   *
+   * @return the poolId
+   */
+  public String poolId() {
+    return poolId;
   }
 }
 
